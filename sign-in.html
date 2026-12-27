@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | VELIX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="signin-screen">
+
+    <!-- DECORATION -->
+    <div class="signin-star star-1">✦</div>
+    <div class="signin-star star-2">★</div>
+    <div class="signin-star star-3">✧</div>
+
+    <!-- HEADER -->
+    <header class="signin-header">
+        <div class="signin-logo">
+            VEL<span>IX</span>
+        </div>
+
+        <p>PLAY • EXPLORE • LEARN</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <section class="signin-container">
+
+        <!-- LEFT SIDE -->
+        <div class="signin-left">
+
+            <div class="signin-mascot-bg"></div>
+
+            <img
+                src="veli-mascot.png"
+                alt="Veli Mascot"
+                class="signin-mascot"
+            >
+
+            <h2>Hi, Welcome!</h2>
+
+            <p>
+                Let's get to know you before
+                starting your adventure!
+            </p>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="signin-right">
+
+            <div class="signin-title">
+                <p class="signin-small-title">
+                    WELCOME TO VELIX
+                </p>
+
+                <h1>Sign In</h1>
+
+                <p>
+                    Please select your user type
+                    to continue.
+                </p>
+            </div>
+
+            <!-- USER TYPE -->
+            <div class="user-type-selection">
+
+                <button
+                    type="button"
+                    class="user-type-card active"
+                    id="therapistOption"
+                    onclick="selectUser('therapist')">
+
+                    <span class="user-type-icon">👩‍⚕️</span>
+
+                    <span class="user-type-name">
+                        Therapist
+                    </span>
+
+                    <span class="user-type-description">
+                        For therapists
+                    </span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="user-type-card"
+                    id="childOption"
+                    onclick="selectUser('child')">
+
+                    <span class="user-type-icon">🧒</span>
+
+                    <span class="user-type-name">
+                        Child
+                    </span>
+
+                    <span class="user-type-description">
+                        For young players
+                    </span>
+
+                </button>
+
+            </div>
+
+            <!-- THERAPIST FORM -->
+            <form id="therapistForm"
+                  class="signin-form">
+
+                <label for="therapistEmail">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="therapistEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="therapistPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="therapistPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit"
+                        class="signin-submit">
+
+                    SIGN IN AS THERAPIST →
+                </button>
+
+            </form>
+
+            <!-- CHILD FORM -->
+            <form id="childForm"
+                  class="signin-form"
+                  style="display:none;">
+
+                <label for="playerID">
+                    Player ID
+                </label>
+
+                <input
+                    type="text"
+                    id="playerID"
+                    placeholder="Example: VEL001"
+                    required
+                >
+
+                <p class="form-hint">
+                    Please enter the Player ID
+                    provided by your therapist.
+                </p>
+
+                <button type="submit"
+                        class="signin-submit child-submit">
+
+                    LET'S PLAY! →
+                </button>
+
+            </form>
+
+            <p id="signinMessage"
+               class="signin-message"></p>
+
+            <p class="signin-footer-text">
+                ✦ Your learning journey starts here!
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer class="signin-footer">
+        VELIX © 2026
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

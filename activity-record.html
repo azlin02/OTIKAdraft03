@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELIX - Activity Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="therapist-page">
+
+<div class="therapist-layout">
+
+    <aside class="therapist-sidebar">
+        <h2 class="therapist-logo">VELIX<span>.</span></h2>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <button class="sidebar-link"
+            onclick="window.location.href='therapist-dashboard.html'">
+            <span>▦</span> Dashboard
+        </button>
+
+        <button class="sidebar-link"
+            onclick="window.location.href='students.html'">
+            <span>♙</span> Students
+        </button>
+
+        <button class="sidebar-link active">
+            <span>▤</span> Activity Records
+        </button>
+
+        <div class="sidebar-bottom">
+            <button class="sidebar-link logout-link"
+                onclick="logoutUser()">
+                <span>↪</span> Log Out
+            </button>
+        </div>
+    </aside>
+
+    <main class="therapist-main">
+
+        <header class="therapist-header">
+            <div>
+                <p class="dashboard-small-title">THERAPIST PANEL</p>
+                <h1>Activity Records</h1>
+            </div>
+        </header>
+
+        <section class="activity-welcome">
+            <h2>Student Activity History</h2>
+            <p>
+                Monitor and review students' visual perception
+                game activities and performance.
+            </p>
+        </section>
+
+        <section class="activity-stats">
+
+            <div class="activity-stat-card">
+                <p>Total Activities</p>
+                <h2 id="recordTotalActivities">0</h2>
+            </div>
+
+            <div class="activity-stat-card">
+                <p>Students Recorded</p>
+                <h2 id="recordTotalStudents">0</h2>
+            </div>
+
+            <div class="activity-stat-card">
+                <p>Average Score</p>
+                <h2 id="recordAverageScore">-</h2>
+            </div>
+
+        </section>
+
+        <section class="activity-history-section">
+
+            <div class="activity-heading">
+                <div>
+                    <h2>Activity History</h2>
+                    <p>Review completed game sessions.</p>
+                </div>
+            </div>
+
+            <div class="activity-filters">
+
+                <input type="text"
+                    id="activitySearch"
+                    placeholder="Search student or Player ID..."
+                    oninput="renderActivityRecords()">
+
+                <select id="activityStudentFilter"
+                    onchange="renderActivityRecords()">
+                    <option value="">All Students</option>
+                </select>
+
+            </div>
+
+            <div class="activity-table-wrapper">
+
+                <table class="activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Activity</th>
+                            <th>Date</th>
+                            <th>Level</th>
+                            <th>Score</th>
+                            <th>Attempts</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityRecordList">
+                        <tr>
+                            <td colspan="6">
+                                No activity records yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<script>
+
+// LOAD PAGE
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadActivityStudentFilter();
+
+    const params = new URLSearchParams(window.location.search);
+    const studentID = params.get("studentId");
+
+    const studentFilter = document.getElementById(
+        "activityStudentFilter"
+    );
+
+    if (studentID && studentFilter) {
+        studentFilter.value = studentID;
+    }
+
+    renderActivityRecords();
+});
+
+
+// LOAD STUDENT FILTER
+function loadActivityStudentFilter() {
+
+    const students = JSON.parse(
+        localStorage.getItem("velixPlayers") || "[]"
+    );
+
+    const filter = document.getElementById(
+        "activityStudentFilter"
+    );
+
+    if (!filter) return;
+
+    // Reset dropdown
+    filter.innerHTML = '<option value="">All Students</option>';
+
+    students.forEach(function(student) {
+
+        const option = document.createElement("option");
+
+        option.value = student.id;
+        option.textContent =
+            student.name + " (" + student.id + ")";
+
+        filter.appendChild(option);
+    });
+}
+
+
+// DISPLAY ACTIVITY RECORDS
+function renderActivityRecords() {
+
+    const records = JSON.parse(
+        localStorage.getItem("velixActivityRecords") || "[]"
+    );
+
+    const searchInput = document.getElementById("activitySearch");
+    const filter = document.getElementById("activityStudentFilter");
+
+    const search = searchInput
+        ? searchInput.value.toLowerCase()
+        : "";
+
+    const selectedStudent = filter ? filter.value : "";
+
+    const filteredRecords = records.filter(function(record) {
+
+        const studentName = record.studentName || "";
+        const studentID = record.studentId || "";
+
+        const matchesSearch =
+            studentName.toLowerCase().includes(search) ||
+            studentID.toLowerCase().includes(search);
+
+        const matchesStudent =
+            !selectedStudent || studentID === selectedStudent;
+
+        return matchesSearch && matchesStudent;
+    });
+
+
+    // STATISTICS
+    document.getElementById("recordTotalActivities").textContent =
+        records.length;
+
+    const uniqueStudents = new Set(
+        records.map(record => record.studentId)
+    );
+
+    document.getElementById("recordTotalStudents").textContent =
+        uniqueStudents.size;
+
+    const average = records.length
+        ? records.reduce(
+            (total, record) => total + Number(record.score || 0), 0
+          ) / records.length
+        : null;
+
+    document.getElementById("recordAverageScore").textContent =
+        average === null ? "-" : average.toFixed(1);
+
+
+    // TABLE
+    const tableBody = document.getElementById(
+        "activityRecordList"
+    );
+
+    tableBody.innerHTML = "";
+
+    if (filteredRecords.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+
+        cell.textContent = records.length === 0
+            ? "No activity records yet."
+            : "No matching records found.";
+
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+
+        return;
+    }
+
+
+    filteredRecords.forEach(function(record) {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            (record.studentName || "-") +
+                " (" + (record.studentId || "-") + ")",
+            record.activityName || "-",
+            record.date || "-",
+            record.level || "-",
+            record.score == null ? "-" : record.score,
+            record.attempts == null ? "-" : record.attempts
+        ];
+
+        values.forEach(function(value) {
+
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+
+        });
+
+        tableBody.appendChild(row);
+
+    });
+
+}
+
+</script>
+</body>
+</html>
+
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELIX - Student Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="therapist-page">
+
+<div class="therapist-layout">
+
+    <aside class="therapist-sidebar">
+        <h2 class="therapist-logo">VELIX<span>.</span></h2>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <button class="sidebar-link"
+            onclick="window.location.href='therapist-dashboard.html'">
+            <span>▦</span> Dashboard
+        </button>
+
+        <button class="sidebar-link active"
+            onclick="window.location.href='students.html'">
+            <span>♙</span> Students
+        </button>
+
+        <button class="sidebar-link"
+            onclick="window.location.href='therapist-dashboard.html'">
+            <span>▤</span> Activity Records
+        </button>
+
+        <div class="sidebar-bottom">
+            <button class="sidebar-link logout-link"
+                onclick="logoutUser()">
+                <span>↪</span> Log Out
+            </button>
+        </div>
+    </aside>
+
+    <main class="therapist-main">
+
+        <header class="therapist-header">
+            <div>
+                <p class="dashboard-small-title">STUDENT MANAGEMENT</p>
+                <h1>Student Profile</h1>
+            </div>
+        </header>
+
+        <button class="profile-back-btn"
+            onclick="window.location.href='students.html'">
+            ← Back to Students
+        </button>
+
+        <section class="student-profile-card">
+
+            <div class="student-profile-top">
+
+                <div id="studentProfilePhoto"
+                    class="student-profile-photo">
+                    👤
+                </div>
+
+                <div class="student-profile-heading">
+                    <p>STUDENT PROFILE</p>
+                    <h2 id="profileStudentName">Loading...</h2>
+                    <span id="profileStudentID">Player ID</span>
+                </div>
+
+            </div>
+
+            <div class="student-profile-details">
+                <div class="edit-profile-form" id="editProfileForm"
+    style="display:none;">
+
+    <h3>Edit Student Information</h3>
+
+    <label>Student Name</label>
+    <input type="text" id="editStudentName">
+
+    <label>Age</label>
+    <input type="number" id="editStudentAge"
+        min="1" max="18">
+
+    <label>Change Profile Picture</label>
+    <input type="file" id="editStudentPhoto"
+        accept="image/*">
+
+    <div class="edit-profile-buttons">
+        <button onclick="saveStudentProfile()">
+            Save Changes
+        </button>
+
+        <button onclick="closeEditProfile()">
+            Cancel
+        </button>
+    </div>
+</div>
+
+                <div class="profile-detail-box">
+                    <span>Age</span>
+                    <h3 id="profileStudentAge">-</h3>
+                </div>
+
+                <div class="profile-detail-box">
+                    <span>Registration Date</span>
+                    <h3 id="profileRegistrationDate">-</h3>
+                </div>
+
+                <div class="profile-detail-box">
+                    <span>Therapist</span>
+                    <h3 id="profileTherapist">-</h3>
+                </div>
+
+            </div>
+
+            <div class="student-profile-actions">
+    <button onclick="openEditProfile()">
+        ✏️ Edit Profile
+    </button>
+
+    <button onclick="alert('Activity Record module coming soon!')">
+        View Activity Records
+    </button>
+</div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+
+<script>
+let currentStudent = null;
+
+// LOAD STUDENT PROFILE
+document.addEventListener("DOMContentLoaded", function () {
+
+    const params = new URLSearchParams(window.location.search);
+    const studentID = params.get("id");
+
+    const students = JSON.parse(
+        localStorage.getItem("velixPlayers") || "[]"
+    );
+
+    currentStudent = students.find(
+        item => item.id === studentID
+    );
+
+    if (!currentStudent) {
+        document.getElementById("profileStudentName").textContent =
+            "Student Not Found";
+
+        document.getElementById("profileStudentID").textContent =
+            "Please return to Student List";
+
+        return;
+    }
+
+    displayStudentProfile();
+});
+
+
+// DISPLAY STUDENT INFORMATION
+function displayStudentProfile() {
+
+    document.getElementById("profileStudentName").textContent =
+        currentStudent.name;
+
+    document.getElementById("profileStudentID").textContent =
+        currentStudent.id;
+
+    document.getElementById("profileStudentAge").textContent =
+        currentStudent.age + " years old";
+
+    document.getElementById("profileTherapist").textContent =
+        currentStudent.therapist || "-";
+
+    document.getElementById("profileRegistrationDate").textContent =
+        currentStudent.registrationDate
+        ? new Date(currentStudent.registrationDate).toLocaleDateString(
+            "en-MY",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        )
+        : "-";
+
+    const photo = document.getElementById("studentProfilePhoto");
+
+    photo.innerHTML = currentStudent.photo
+        ? `<img src="${currentStudent.photo}" alt="Student Profile">`
+        : "👤";
+}
+
+
+// OPEN EDIT FORM
+function openEditProfile() {
+
+    if (!currentStudent) return;
+
+    document.getElementById("editStudentName").value =
+        currentStudent.name;
+
+    document.getElementById("editStudentAge").value =
+        currentStudent.age;
+
+    document.getElementById("editStudentPhoto").value = "";
+
+    document.getElementById("editProfileForm").style.display =
+        "block";
+}
+
+
+// CLOSE EDIT FORM
+function closeEditProfile() {
+
+    document.getElementById("editProfileForm").style.display =
+        "none";
+}
+
+
+// SAVE UPDATED PROFILE
+function saveStudentProfile() {
+
+    if (!currentStudent) return;
+
+    const name = document.getElementById("editStudentName")
+        .value.trim();
+
+    const age = Number(
+        document.getElementById("editStudentAge").value
+    );
+
+    const photoInput =
+        document.getElementById("editStudentPhoto");
+
+    const file = photoInput.files[0];
+
+    if (!name || !age || age < 1 || age > 18) {
+        alert("Please enter a valid name and age.");
+        return;
+    }
+
+    if (file && !file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    if (file && file.size > 500 * 1024) {
+        alert("Please choose an image smaller than 500KB.");
+        return;
+    }
+
+    function updateProfile(photoData) {
+
+        const students = JSON.parse(
+            localStorage.getItem("velixPlayers") || "[]"
+        );
+
+        const index = students.findIndex(
+            item => item.id === currentStudent.id
+        );
+
+        if (index === -1) {
+            alert("Student record not found.");
+            return;
+        }
+
+        students[index].name = name;
+        students[index].age = String(age);
+
+        if (photoData !== null) {
+            students[index].photo = photoData;
+        }
+
+        try {
+            localStorage.setItem(
+                "velixPlayers",
+                JSON.stringify(students)
+            );
+        } catch (error) {
+            alert("Unable to save changes. Please use a smaller image.");
+            return;
+        }
+
+        currentStudent = students[index];
+
+        displayStudentProfile();
+        closeEditProfile();
+
+        alert("Student profile updated successfully!");
+    }
+
+    if (file) {
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            updateProfile(event.target.result);
+        };
+
+        reader.readAsDataURL(file);
+
+    } else {
+        updateProfile(null);
+    }
+}
+</script>
+</body>
+</html>

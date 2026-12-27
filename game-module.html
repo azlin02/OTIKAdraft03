@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELIX - Game Module</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F5FC;
+            color: #29294B;
+        }
+
+        .game-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 30px 35px;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .game-logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6553A5;
+        }
+
+        .back-btn {
+            border: none;
+            background: #EAE5FA;
+            color: #6553A5;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(110deg, #E9E1FF, #DFF4F5);
+            border-radius: 20px;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .welcome-banner h1 {
+            font-size: 27px;
+            color: #514184;
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner p {
+            color: #6C6688;
+            font-size: 14px;
+        }
+
+        .mascot {
+            font-size: 65px;
+        }
+
+        .student-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(50, 40, 100, 0.05);
+        }
+
+        .student-panel label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .student-panel select {
+            width: 100%;
+            max-width: 420px;
+            padding: 13px;
+            border: 1px solid #DDD6F2;
+            border-radius: 10px;
+            background: #FAF9FF;
+            font-size: 14px;
+            color: #49416D;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: #85829B;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .game-card {
+            border: 3px solid transparent;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 185px;
+            color: #34304D;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(50, 40, 100, 0.12);
+        }
+
+        .game-card.selected {
+            border-color: #7962C5;
+            box-shadow: 0 0 0 3px rgba(121, 98, 197, 0.12);
+        }
+
+        .game-icon {
+            width: 65px;
+            height: 65px;
+            background: rgba(255,255,255,0.75);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 13px;
+        }
+
+        .game-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .game-card p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .game-card .category-number {
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+            opacity: 0.7;
+        }
+
+        .card-orange { background: #FFF0D9; }
+        .card-green { background: #E0F4EC; }
+        .card-blue { background: #E5ECFF; }
+        .card-pink { background: #FCE5EF; }
+        .card-cyan { background: #DFF4F8; }
+        .card-purple { background: #F0E7FF; }
+        .card-yellow { background: #FFF5D9; }
+
+        .continue-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 28px;
+        }
+
+        .continue-btn {
+            background: #7862BD;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .continue-btn:disabled {
+            background: #C9C3D9;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            color: #A15A52;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 850px) {
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .game-container {
+                padding: 20px 15px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 21px;
+            }
+
+            .mascot {
+                font-size: 45px;
+            }
+
+            .game-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .game-card {
+                padding: 12px;
+                min-height: 165px;
+            }
+
+            .game-card h3 {
+                font-size: 13px;
+            }
+
+            .game-card p {
+                font-size: 11px;
+            }
+
+            .game-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+    <header class="game-header">
+        <div class="game-logo">VELIX<span>.</span></div>
+
+        <button class="back-btn"
+            onclick="window.location.href='therapist-dashboard.html'">
+            ← Back to Dashboard
+        </button>
+    </header>
+
+    <section class="welcome-banner">
+        <div>
+            <h1>Let's Play & Learn! ✨</h1>
+            <p>Choose a game and get ready to explore.</p>
+            <p>Jom bermain dan belajar bersama VELIX!</p>
+        </div>
+
+        <div class="mascot">🧠</div>
+    </section>
+
+    <section class="student-panel">
+        <label for="studentSelect">
+            Select Student / Pilih Pelajar
+        </label>
+
+        <select id="studentSelect">
+            <option value="">-- Select Student --</option>
+        </select>
+
+        <p id="studentNotice" class="notice"></p>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Choose Your Game 🎮</h2>
+            <p>Pilih satu kategori permainan untuk memulakan sesi.</p>
+        </div>
+
+        <div class="game-grid">
+
+            <button class="game-card card-orange"
+                data-category="matching">
+                <div class="game-icon">🍎</div>
+                <h3>Find the Same</h3>
+                <p>Cari yang Sama</p>
+                <span class="category-number">CATEGORY 01</span>
+            </button>
+
+            <button class="game-card card-green"
+                data-category="odd-one-out">
+                <div class="game-icon">🍓</div>
+                <h3>Odd One Out</h3>
+                <p>Cari yang Berbeza</p>
+                <span class="category-number">CATEGORY 02</span>
+            </button>
+
+            <button class="game-card card-blue"
+                data-category="form-constancy">
+                <div class="game-icon">🔷</div>
+                <h3>Form Constancy</h3>
+                <p>Pengekalan Bentuk</p>
+                <span class="category-number">CATEGORY 03</span>
+            </button>
+
+            <button class="game-card card-pink"
+                data-category="spatial-position">
+                <div class="game-icon">↔️</div>
+                <h3>Spatial Position</h3>
+                <p>Kedudukan Ruang</p>
+                <span class="category-number">CATEGORY 04</span>
+            </button>
+
+            <button class="game-card card-cyan"
+                data-category="visual-closure">
+                <div class="game-icon">🧩</div>
+                <h3>Visual Closure</h3>
+                <p>Melengkapkan Bentuk</p>
+                <span class="category-number">CATEGORY 05</span>
+            </button>
+
+            <button class="game-card card-purple"
+                data-category="figure-ground">
+                <div class="game-icon">🔍</div>
+                <h3>Figure Ground</h3>
+                <p>Rajah dan Latar</p>
+                <span class="category-number">CATEGORY 06</span>
+            </button>
+
+            <button class="game-card card-yellow"
+                data-category="connect-dots">
+                <div class="game-icon">🔵</div>
+                <h3>Connect the Dots</h3>
+                <p>Sambung Titik</p>
+                <span class="category-number">CATEGORY 07</span>
+            </button>
+
+        </div>
+    </section>
+
+    <div class="continue-area">
+        <button class="continue-btn" id="continueBtn" disabled>
+            CONTINUE →
+        </button>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const studentSelect = document.getElementById("studentSelect");
+    const studentNotice = document.getElementById("studentNotice");
+    const continueBtn = document.getElementById("continueBtn");
+
+    let selectedCategory = "";
+
+    // Load registered students
+    const students = JSON.parse(
+        localStorage.getItem("velixPlayers") || "[]"
+    );
+
+    students.forEach(function(student) {
+        const option = document.createElement("option");
+
+        option.value = student.id;
+        option.textContent =
+            student.name + " (" + student.id + ")";
+
+        studentSelect.appendChild(option);
+    });
+
+    // Restore student ID from URL, if available
+    const params = new URLSearchParams(window.location.search);
+    const studentID = params.get("studentId");
+
+    if (studentID) {
+        studentSelect.value = studentID;
+    }
+
+    if (students.length === 0) {
+        studentNotice.textContent =
+            "No students registered. Please register a student first.";
+    }
+
+    // Select game category
+    const gameCards = document.querySelectorAll(".game-card");
+
+    gameCards.forEach(function(card) {
+
+        card.addEventListener("click", function() {
+
+            gameCards.forEach(function(item) {
+                item.classList.remove("selected");
+            });
+
+            card.classList.add("selected");
+
+            selectedCategory = card.dataset.category;
+
+            checkSelection();
+        });
+
+    });
+
+    studentSelect.addEventListener("change", checkSelection);
+
+    function checkSelection() {
+        continueBtn.disabled =
+            !(studentSelect.value && selectedCategory);
+    }
+
+    // Continue to game configuration
+    continueBtn.addEventListener("click", function() {
+
+        const selectedStudent = studentSelect.value;
+
+        if (!selectedStudent || !selectedCategory) {
+            return;
+        }
+
+        window.location.href =
+            "game-config.html?studentId=" +
+            encodeURIComponent(selectedStudent) +
+            "&category=" +
+            encodeURIComponent(selectedCategory);
+
+    });
+
+});
+</script>
+
+</body>
+</html>

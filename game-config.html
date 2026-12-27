@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELIX - Game Configuration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F5FC;
+            color: #29294B;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6553A5;
+        }
+
+        .back-btn {
+            border: none;
+            background: #EAE5FA;
+            color: #6553A5;
+            padding: 11px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .config-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(50,40,100,.06);
+        }
+
+        h1 {
+            color: #514184;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #85829B;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .student-info {
+            background: #F0EAFE;
+            padding: 18px;
+            border-radius: 13px;
+            margin-bottom: 25px;
+        }
+
+        .student-info small {
+            color: #7965AC;
+        }
+
+        .student-info h3 {
+            margin-top: 6px;
+            color: #514184;
+        }
+
+        .section {
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .category-name {
+            background: #E5F3F5;
+            color: #326B75;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .choice-grid.questions {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .choice {
+            background: #F7F5FC;
+            border: 2px solid #E5E0F1;
+            padding: 20px 10px;
+            border-radius: 13px;
+            cursor: pointer;
+            color: #514184;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .choice small {
+            display: block;
+            font-size: 11px;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+
+        .choice.selected {
+            background: #EAE3FF;
+            border-color: #8068C7;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #7862BD;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .save-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 20px 12px;
+            }
+
+            .config-card {
+                padding: 20px 15px;
+            }
+
+            .choice-grid {
+                gap: 6px;
+            }
+
+            .choice {
+                padding: 15px 5px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">VELIX.</div>
+        <button class="back-btn"
+            onclick="history.back()">← Back</button>
+    </header>
+
+    <main class="config-card">
+
+        <h1>Game Configuration ⚙️</h1>
+        <p class="subtitle">
+            Configure the game session for your student.
+            <br> Tetapkan sesi permainan untuk pelajar.
+        </p>
+
+        <div class="student-info">
+            <small>SELECTED STUDENT / PELAJAR</small>
+            <h3 id="studentName">Loading...</h3>
+            <small id="studentID"></small>
+        </div>
+
+        <div class="section">
+            <h2>Selected Game / Permainan Dipilih</h2>
+            <div class="category-name" id="categoryName">
+                -
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Choose Level / Pilih Tahap</h2>
+
+            <div class="choice-grid" id="levelChoices">
+                <button class="choice" data-value="1">
+                    1<small>Level</small>
+                </button>
+                <button class="choice" data-value="2">
+                    2<small>Level</small>
+                </button>
+                <button class="choice" data-value="3">
+                    3<small>Level</small>
+                </button>
+                <button class="choice" data-value="4">
+                    4<small>Level</small>
+                </button>
+                <button class="choice" data-value="5">
+                    5<small>Level</small>
+                </button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Number of Questions / Bilangan Soalan</h2>
+
+            <div class="choice-grid questions"
+                id="questionChoices">
+
+                <button class="choice" data-value="5">
+                    5<small>Questions</small>
+                </button>
+
+                <button class="choice" data-value="10">
+                    10<small>Questions</small>
+                </button>
+
+                <button class="choice" data-value="15">
+                    15<small>Questions</small>
+                </button>
+
+            </div>
+        </div>
+
+        <button class="save-btn" id="saveSession" disabled>
+            SAVE GAME SESSION
+        </button>
+
+        <p class="notice" id="notice"></p>
+
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const studentID = params.get("studentId");
+    const category = params.get("category");
+
+    const students = JSON.parse(
+        localStorage.getItem("velixPlayers") || "[]"
+    );
+
+    const student = students.find(function(item) {
+        return item.id === studentID;
+    });
+
+    const categoryNames = {
+        "matching": "Find the Same / Cari yang Sama",
+        "odd-one-out": "Odd One Out / Cari yang Berbeza",
+        "form-constancy": "Form Constancy / Pengekalan Bentuk",
+        "spatial-position": "Spatial Position / Kedudukan Ruang",
+        "visual-closure": "Visual Closure / Melengkapkan Bentuk",
+        "figure-ground": "Figure Ground / Rajah dan Latar",
+        "connect-dots": "Connect the Dots / Sambung Titik"
+    };
+
+    document.getElementById("studentName").textContent =
+        student ? student.name : "Student not found";
+
+    document.getElementById("studentID").textContent =
+        student ? student.id : "";
+
+    document.getElementById("categoryName").textContent =
+        categoryNames[category] || "Category not found";
+
+    let selectedLevel = "";
+    let selectedQuestions = "";
+
+    function setupChoices(containerID, callback) {
+        const buttons = document.querySelectorAll(
+            "#" + containerID + " .choice"
+        );
+
+        buttons.forEach(function(button) {
+            button.addEventListener("click", function() {
+                buttons.forEach(function(item) {
+                    item.classList.remove("selected");
+                });
+
+                button.classList.add("selected");
+                callback(button.dataset.value);
+                checkReady();
+            });
+        });
+    }
+
+    setupChoices("levelChoices", function(value) {
+        selectedLevel = value;
+    });
+
+    setupChoices("questionChoices", function(value) {
+        selectedQuestions = value;
+    });
+
+    const saveButton = document.getElementById("saveSession");
+    const notice = document.getElementById("notice");
+
+    function checkReady() {
+        saveButton.disabled =
+            !(student && categoryNames[category] &&
+              selectedLevel && selectedQuestions);
+    }
+
+    saveButton.addEventListener("click", function() {
+
+        if (!student || !selectedLevel || !selectedQuestions) {
+            return;
+        }
+
+        const sessions = JSON.parse(
+            localStorage.getItem("velixGameSessions") || "[]"
+        );
+
+        const session = {
+            sessionId: "SESSION-" + Date.now(),
+            studentId: student.id,
+            studentName: student.name,
+            category: category,
+            categoryName: categoryNames[category],
+            level: Number(selectedLevel),
+            totalQuestions: Number(selectedQuestions),
+            status: "pending",
+            createdAt: new Date().toISOString()
+        };
+
+        sessions.push(session);
+
+        localStorage.setItem(
+            "velixGameSessions",
+            JSON.stringify(sessions)
+        );
+
+        notice.style.color = "#31856A";
+        notice.textContent =
+            "Game session saved successfully! / Sesi permainan berjaya disimpan!";
+
+        saveButton.disabled = true;
+        saveButton.textContent = "SESSION SAVED ✓";
+
+    });
+
+    checkReady();
+
+});
+</script>
+
+</body>
+</html>

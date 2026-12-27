@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELIX - Students</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="students-page">
+
+    <div class="therapist-layout">
+
+        <!-- SIDEBAR -->
+        
+<aside class="therapist-sidebar">
+
+    <h2 class="therapist-logo">VELIX<span>.</span></h2>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <!-- Dashboard -->
+    <button class="sidebar-link"
+        onclick="window.location.href='therapist-dashboard.html'">
+        <span>▦</span> Dashboard
+    </button>
+
+    <!-- Students -->
+    <button class="sidebar-link active"
+        onclick="window.location.href='students.html'">
+        <span>♙</span> Students
+    </button>
+
+    <!-- Activity Records -->
+    <button class="sidebar-link"
+        onclick="window.location.href='activity-record.html'">
+        <span>▤</span> Activity Records
+    </button>
+
+    <!-- Log Out -->
+    <div class="sidebar-bottom">
+        <button class="sidebar-link logout-link"
+            onclick="logoutStudentPage()">
+            <span>↪</span> Log Out
+        </button>
+    </div>
+
+</aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="therapist-main">
+
+            <header class="therapist-header">
+                <div>
+                    <p class="dashboard-small-title">THERAPIST PANEL</p>
+                    <h1>Students</h1>
+                </div>
+
+                <div class="therapist-profile">
+                    <div class="profile-avatar">T</div>
+                    <div>
+                        <strong id="studentTherapistName">Therapist</strong>
+                        <p>Therapist Account</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- INTRODUCTION -->
+            <section class="students-welcome">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>
+                        Manage and view the profiles of children
+                        registered in VELIX.
+                    </p>
+                </div>
+            </section>
+
+            <!-- TOTAL STUDENTS -->
+            <section class="students-summary">
+                <div class="student-summary-card">
+                    <div class="summary-icon">♙</div>
+                    <div>
+                        <p>Total Registered Students</p>
+                        <h2 id="studentTotalCount">0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENT LIST -->
+            <section class="students-content">
+
+                <div class="students-heading">
+                    <div>
+                        <h2>Student List</h2>
+                        <p>View and manage student profiles.</p>
+                    </div>
+
+                    <button class="add-student-btn"
+                        onclick="openNewStudentForm()">
+                        + Add Student
+                    </button>
+                </div>
+
+                <!-- ADD STUDENT FORM -->
+                <div class="student-form" id="newStudentForm">
+
+                    <h3>Register New Student</h3>
+                    
+<div class="profile-upload">
+
+    <div class="profile-preview" id="profilePreview">
+        <span>👤</span>
+    </div>
+
+    <label for="studentPhotoInput" class="upload-photo-btn">
+        Upload Profile Picture
+    </label>
+
+    <input
+        type="file"
+        id="studentPhotoInput"
+        accept="image/*"
+        onchange="previewStudentPhoto(event)"
+    >
+
+    <small>Optional · JPG or PNG</small>
+
+</div>
+
+
+                    <label for="studentNameInput">Student Name</label>
+                    <input type="text" id="studentNameInput"
+                        placeholder="Enter student name">
+
+                    <label for="studentAgeInput">Age</label>
+                    <input type="number" id="studentAgeInput"
+                        placeholder="Enter age" min="1" max="18">
+
+                    <div class="form-buttons">
+                        <button onclick="registerNewStudent()">
+                            Register Student
+                        </button>
+
+                        <button class="cancel-btn"
+                            onclick="closeNewStudentForm()">
+                            Cancel
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- SEARCH -->
+                <div class="student-search">
+                    <input type="text" id="studentSearchInput"
+                        placeholder="Search student name or Player ID..."
+                        oninput="searchStudentList()">
+                </div>
+
+                <!-- STUDENT CARDS -->
+                <div class="student-list" id="studentDirectory">
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

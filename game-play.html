@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELIX | Game Play</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f1fc;
+    color: #292442;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 4px solid #f2b84b;
+}
+
+.game-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 22px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #7154bb;
+}
+
+.logo span {
+    color: #a17be8;
+}
+
+.header-info {
+    text-align: right;
+    font-size: 13px;
+    color: #77718c;
+}
+
+.game-card {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 28px rgba(90,70,140,.09);
+}
+
+.session-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.session-badge {
+    background: #eee8ff;
+    color: #6546ac;
+    border-radius: 20px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.progress-bar {
+    height: 11px;
+    background: #ece8f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.action-btn {
+    border: 2px solid #ded8ed;
+    border-radius: 13px;
+    background: white;
+    color: #57477e;
+    padding: 12px 20px;
+    font-weight: bold;
+}
+
+.action-btn.primary {
+    background: #7556c7;
+    color: white;
+    border-color: #7556c7;
+}
+
+.action-btn:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* CONNECT DOTS */
+
+.dots-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.dot-panel {
+    text-align: center;
+    font-weight: bold;
+    color: #65568b;
+}
+
+.dot-panel svg {
+    display: block;
+    width: min(260px, 40vw);
+    min-width: 180px;
+    margin-top: 10px;
+    background: #faf8ff;
+    border: 2px solid #ded8ed;
+    border-radius: 17px;
+    touch-action: manipulation;
+}
+
+.dot-panel circle {
+    cursor: pointer;
+}
+
+.report-card {
+    text-align: center;
+}
+
+.report-icon {
+    font-size: 65px;
+}
+
+.report-card h2 {
+    margin-top: 10px;
+}
+
+.report-score {
+    font-size: 42px;
+    color: #7454c3;
+    font-weight: 900;
+    margin: 15px;
+}
+
+.report-table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: left;
+    max-width: 450px;
+    width: 100%;
+}
+
+.report-table td {
+    padding: 11px;
+    border-bottom: 1px solid #eee9f5;
+}
+
+.report-table td:last-child {
+    text-align: right;
+    font-weight: bold;
+}
+
+.small-note {
+    text-align: center;
+    color: #9189a1;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+@media(max-width:600px) {
+    .game-container {
+        padding: 12px;
+    }
+
+    .game-card {
+        padding: 17px;
+    }
+
+    .choices {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .choice-tile {
+        min-height: 100px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+}
+
+/* =====================================
+   VELIX PLAYFUL GAME DESIGN
+===================================== */
+
+body {
+    background:
+        radial-gradient(circle at 8% 10%, #fff0b8 0, transparent 22%),
+        radial-gradient(circle at 90% 15%, #ffd9ed 0, transparent 23%),
+        radial-gradient(circle at 10% 90%, #c9f3ee 0, transparent 25%),
+        linear-gradient(135deg, #dff4ff, #eee3ff 55%, #ffe6f1);
+    background-attachment: fixed;
+}
+
+.game-container {
+    max-width: 1100px;
+    padding: 28px 22px;
+}
+
+.game-header {
+    background: rgba(255,255,255,.82);
+    padding: 17px 23px;
+    border-radius: 22px;
+    box-shadow: 0 7px 20px rgba(100,75,160,.10);
+}
+
+.logo {
+    font-size: 34px;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg,#7956d8,#f29b49);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-info {
+    line-height: 1.8;
+}
+
+.game-card {
+    border: 3px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 14px 35px rgba(104,78,165,.15);
+}
+
+.session-badge {
+    background: #eee3ff;
+    color: #704ac2;
+    border: 1px solid #ddceff;
+    padding: 11px 17px;
+    border-radius: 30px;
+}
+
+h2 {
+    color: #6242a5;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 900;
+    margin-top: 30px;
+}
+
+.instruction-en {
+    color: #81739e;
+    font-weight: 600;
+}
+
+.progress-bar {
+    height: 15px;
+    background: #eee8fa;
+    border: 2px solid white;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg,#58c9c0,#8d70ed,#ff9dc6);
+    border-radius: 20px;
+}
+
+.target-box {
+    min-width: 145px;
+    min-height: 115px;
+    background: linear-gradient(145deg,#fff1bd,#ffe0e9);
+    border: 4px solid white;
+    border-radius: 27px;
+    box-shadow: 0 7px 18px rgba(160,120,190,.15);
+}
+
+.target-box .glyph {
+    color: #6949b2;
+    font-size: clamp(48px,8vw,76px);
+}
+
+/* Colourful answer choices */
+
+.choices {
+    gap: 17px;
+    margin-top: 30px;
+}
+
+.choice-tile {
+    min-height: 135px;
+    border: 3px solid white;
+    border-radius: 25px;
+    box-shadow: 0 7px 16px rgba(100,75,150,.10);
+    background: #fff;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.choice-tile:nth-child(4n+1) {
+    background: #fff0c9;
+}
+
+.choice-tile:nth-child(4n+2) {
+    background: #e4f5ff;
+}
+
+.choice-tile:nth-child(4n+3) {
+    background: #f5e6ff;
+}
+
+.choice-tile:nth-child(4n+4) {
+    background: #e2f8eb;
+}
+
+.choice-tile .glyph {
+    color: #59417f;
+    font-size: clamp(42px,7vw,65px);
+}
+
+.choice-tile:hover {
+    transform: translateY(-6px) scale(1.025);
+    border-color: #aa8be9;
+    box-shadow: 0 12px 22px rgba(100,75,150,.17);
+}
+
+.choice-tile.good {
+    background: #d5f8df;
+    border: 4px solid #48b879;
+    box-shadow: 0 0 0 5px rgba(72,184,121,.15);
+}
+
+.choice-tile.bad {
+    background: #ffe0df;
+    border: 4px solid #f08b83;
+}
+
+.choice-tile.hint {
+    outline: 4px dashed #895fe0;
+    outline-offset: -8px;
+}
+
+/* Feedback */
+
+.feedback {
+    min-height: 55px;
+    padding: 12px;
+    border-radius: 18px;
+    color: #368b65;
+    font-size: 19px;
+}
+
+/* Game buttons */
+
+.game-actions {
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.action-btn {
+    border: 2px solid #e6ddf6;
+    border-radius: 17px;
+    padding: 14px 21px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.action-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(100,75,150,.15);
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg,#8562dc,#a17be9);
+    border: none;
+    box-shadow: 0 6px 15px rgba(117,86,199,.25);
+}
+
+.action-btn:disabled {
+    opacity: .4;
+}
+/* Connect dots */
+
+.dot-panel svg {
+    background: linear-gradient(145deg,#fff7d9,#f0e8ff);
+    border: 3px solid white;
+    border-radius: 23px;
+    box-shadow: 0 8px 18px rgba(100,75,150,.12);
+}
+
+/* Result screen */
+
+.report-card {
+    border: 4px solid white;
+    background: linear-gradient(145deg,#fff,#fff4d9);
+}
+
+.report-icon {
+    font-size: 85px;
+    filter: drop-shadow(0 5px 5px rgba(150,100,30,.15));
+}
+
+.report-score {
+    color: #805cce;
+    font-size: 55px;
+}
+
+.report-table {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.report-table td {
+    padding: 14px;
+}
+
+@media(max-width:600px) {
+    .game-header {
+        padding: 13px 16px;
+    }
+
+    .game-card {
+        padding: 19px;
+        border-radius: 23px;
+    }
+
+    .choice-tile {
+        min-height: 115px;
+    }
+
+    .action-btn {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+}
+
+#levelBadge {
+    background: linear-gradient(135deg, #fff0a9, #ffd66b);
+    color: #805000;
+    box-shadow: 0 4px 0 #edb94c;
+}
+
+.progress-info {
+    color: #56349a;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+#scoreDisplay {
+    padding: 7px 13px;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    background: #fff0a8;
+    color: #8a5700;
+    box-shadow: 0 3px 0 #f0c65e;
+}
+
+.progress-bar {
+    height: 17px;
+    margin-bottom: 17px;
+    border: 3px solid #fff;
+    border-radius: 20px;
+    background: #e8ddff;
+    box-shadow: inset 0 2px 4px rgba(77,47,131,.1);
+}
+
+.progress-fill {
+    border-radius: 20px;
+    background: linear-gradient(90deg, #65d5a0, #58bdf4, #9670ee, #ff91b5);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55);
+}
+
+.velix-guide {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    margin: 22px auto 18px;
+    padding: 12px 18px;
+    max-width: 720px;
+    border: 3px solid #fff;
+    border-radius: 24px;
+    background: linear-gradient(105deg, #ffe9f0, #f0e6ff 55%, #e1f5ff);
+    box-shadow: 0 5px 0 #ddcff6;
+}
+
+.guide-mascot {
+    display: grid;
+    place-items: center;
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px;
+    border: 3px solid #fff;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #ffb4c9, #ff8fb2);
+    font-size: 34px;
+    box-shadow: 0 4px 0 #e47d9f;
+}
+
+.guide-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: #4a2c87;
+}
+
+.guide-kicker {
+    color: #8a5bd1;
+    font-size: 10px;
+    font-weight: 1000;
+    letter-spacing: 1.2px;
+}
+
+.guide-copy strong {
+    font-size: clamp(15px, 2.5vw, 19px);
+}
+
+.guide-subtitle {
+    color: #796b97;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.guide-sparkle {
+    margin-left: auto;
+    font-size: 26px;
+}
+h2 {
+    position: relative;
+    z-index: 1;
+    margin: 16px 0 8px;
+    color: #51299b;
+    font-size: clamp(23px, 3.5vw, 32px);
+    font-weight: 1000;
+    text-shadow: 0 2px 0 #fff;
+}
+
+.instruction-en {
+    color: #79689d;
+    font-weight: 700;
+}
+
+.target-area {
+    position: relative;
+    margin: 18px auto 22px;
+    padding: 14px;
+    width: min(100%, 460px);
+    border: 3px dashed #c5a8f5;
+    border-radius: 27px;
+    background: linear-gradient(145deg, #fff8d9, #ffeaf1);
+}
+
+.target-label {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: #70449e;
+    background: #fff;
+    font-weight: 1000;
+}
+
+.target-box {
+    min-width: 145px;
+    min-height: 115px;
+    margin-top: 10px;
+    border: 4px solid #fff;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #ffe08b, #ffb5ca);
+    box-shadow: 0 6px 0 #e9a7ba, 0 10px 18px rgba(111,69,151,.13);
+}
+
+.target-box .glyph {
+    color: #4e2b94;
+    font-size: clamp(49px, 8vw, 76px);
+    text-shadow: 0 2px 0 rgba(255,255,255,.75);
+}
+
+.choices {
+    gap: 17px;
+    margin: 24px 0;
+}
+.choice-tile {
+    min-height: 140px;
+    border: 4px solid #fff;
+    border-radius: 25px;
+    box-shadow: 0 6px 0 #d6c5f4, 0 10px 18px rgba(82,55,139,.12);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.choice-tile:nth-child(4n+1) {
+    background: linear-gradient(145deg, #fff2b8, #ffdc78);
+    box-shadow: 0 6px 0 #e9bd52, 0 10px 18px rgba(82,55,139,.1);
+}
+.choice-tile:nth-child(4n+2) {
+    background: linear-gradient(145deg, #dff5ff, #9fddff);
+    box-shadow: 0 6px 0 #76bfe9, 0 10px 18px rgba(82,55,139,.1);
+}
+.choice-tile:nth-child(4n+3) {
+    background: linear-gradient(145deg, #f3e5ff, #d2b6ff);
+    box-shadow: 0 6px 0 #b493e9, 0 10px 18px rgba(82,55,139,.1);
+}
+.choice-tile:nth-child(4n+4) {
+    background: linear-gradient(145deg, #dcf9e5, #a7e8ba);
+    box-shadow: 0 6px 0 #7bc894, 0 10px 18px rgba(82,55,139,.1);
+}
+.choice-tile .glyph {
+    color: #47277f;
+    font-size: clamp(44px, 7vw, 68px);
+    text-shadow: 0 2px 0 rgba(255,255,255,.65);
+}
+
+.choice-tile:hover:not(:disabled) {
+    transform: translateY(-5px) scale(1.025);
+}
+
+.choice-tile.good {
+    border-color: #fff;
+    background: linear-gradient(145deg, #b9f4c8, #66d78a);
+    box-shadow: 0 6px 0 #42a968, 0 0 0 5px rgba(66,169,104,.18);
+}
+
+.choice-tile.bad {
+    border-color: #fff;
+    background: linear-gradient(145deg, #ffd7d7, #ff9d9d);
+    box-shadow: 0 6px 0 #dc7777;
+}
+
+.choice-tile.hint {
+    outline: 4px dashed #ff9d37;
+    outline-offset: -9px;
+}
+
+.feedback {
+    min-height: 52px;
+    margin: 18px 0;
+    padding: 13px 17px;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    background: #e8fff0;
+    color: #27844d;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.game-actions {
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.action-btn {
+    min-height: 48px;
+    border: 2px solid #fff;
+    border-radius: 17px;
+    padding: 12px 19px;
+    background: linear-gradient(145deg, #fff, #f0e8ff);
+    color: #56328f;
+    box-shadow: 0 4px 0 #d3c2f0;
+    font-weight: 900;
+    transition: transform .18s, box-shadow .18s;
+}
+
+.action-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #c8b4ee;
+}
+
+.action-btn.primary {
+    border-color: #fff;
+    background: linear-gradient(145deg, #8a55e8, #5c2db5);
+    color: #fff;
+    box-shadow: 0 5px 0 #45208f, 0 9px 17px rgba(77,42,145,.2);
+}
+
+#soundButton {
+    background: linear-gradient(145deg, #fff1a9, #ffd35a);
+    color: #765000;
+    box-shadow: 0 4px 0 #e5b744;
+}
+
+#hintButton {
+    background: linear-gradient(145deg, #dff5ff, #a9e2ff);
+    color: #245e91;
+    box-shadow: 0 4px 0 #75bfe7;
+}
+
+#skipButton {
+    background: linear-gradient(145deg, #ffe5ec, #ffb9ce);
+    color: #963e68;
+    box-shadow: 0 4px 0 #e98eac;
+}
+
+.dots-area {
+    gap: 22px;
+}
+
+.dot-panel {
+    padding: 12px;
+    border: 3px solid #fff;
+    border-radius: 24px;
+     background: linear-gradient(145deg, #fff9df, #f1e6ff);
+    box-shadow: 0 5px 0 #d7c5f3;
+}
+
+.dot-panel svg {
+    border: 3px solid #fff;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #fff, #e8f5ff);
+    box-shadow: 0 5px 0 #d7c5f3;
+}
+
+.report-card {
+    background:
+        radial-gradient(circle at 15% 10%, #fff2b8 0 8%, transparent 8.5%),
+        radial-gradient(circle at 85% 12%, #f6dfff 0 9%, transparent 9.5%),
+        linear-gradient(145deg, #fff, #fff4d8);
+}
+
+.report-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    border: 5px solid #fff;
+    border-radius: 35px;
+    background: linear-gradient(145deg, #ffe27c, #ffb34f);
+    box-shadow: 0 7px 0 #e3a33f;
+}
+
+.report-score {
+    display: inline-block;
+    min-width: 140px;
+    padding: 12px 20px;
+    border: 4px solid #fff;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #e8dcff, #c7a9ff);
+    color: #51299b;
+    box-shadow: 0 6px 0 #a78bdd;
+}
+
+.report-table {
+    border: 3px solid #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 5px 0 #e2d4f5;
+}
+
+.report-table tr:nth-child(odd) {
+    background: #f5efff;
+}
+
+.report-table tr:nth-child(even) {
+    background: #fff8df;
+}
+
+.small-note {
+    display: inline-block;
+    margin: 22px auto 0;
+    padding: 8px 15px;
+    border: 2px solid rgba(255,255,255,.85);
+    border-radius: 18px;
+    background: rgba(255,255,255,.75);
+    color: #715a9c;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .velix-guide {
+        gap: 9px;
+        padding: 10px;
+    }
+    .guide-mascot {
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        font-size: 27px;
+    }
+    .guide-subtitle {
+        font-size: 11px;
+    }
+    .game-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .action-btn {
+        width: 100%;
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   VELIX ADVENTURE WORLD — GAME PLAY VISUAL
+   Visual-only layer; existing game logic/IDs retained.
+========================================== */
+
+:root {
+  --vx-purple: #7041c5;
+  --vx-deep: #45247f;
+  --vx-pink: #ff91b8;
+  --vx-yellow: #ffd65a;
+  --vx-blue: #7bd2f5;
+  --vx-green: #78d69a;
+}
+
+html, body { min-height: 100%; }
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 9% 16%, #fff 0 4%, transparent 4.5%),
+    radial-gradient(ellipse at 15% 13%, #fff 0 5%, transparent 5.5%),
+    radial-gradient(ellipse at 86% 12%, #fff 0 4%, transparent 4.5%),
+    radial-gradient(ellipse at 92% 15%, #fff 0 5%, transparent 5.5%),
+    linear-gradient(180deg,#78cff7 0%,#b9e9ff 48%,#e9e0ff 76%,#ffe3ed 100%);
+  color: #38235f;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background-attachment: fixed;
+}
+body::before {
+  content: "✦      ☁                     ✧                 ★";
+  position: fixed; inset: 8px 0 auto;
+  z-index: -1; pointer-events: none;
+  color: rgba(255,255,255,.9);
+  font-size: clamp(20px,3vw,34px);
+  letter-spacing: 1.6em;
+}
+body::after {
+  content: "";
+  position: fixed; z-index: -1; pointer-events: none;
+  left: -8%; right: -8%; bottom: -100px; height: 230px;
+  background:
+    radial-gradient(ellipse at 15% 100%,#7bd58d 0 34%,transparent 34.5%),
+    radial-gradient(ellipse at 50% 110%,#9be29b 0 39%,transparent 39.5%),
+    radial-gradient(ellipse at 85% 100%,#70cb84 0 35%,transparent 35.5%);
+}
+
+.game-container {
+  width: min(1240px,100%);
+  max-width: 1240px;
+  min-height: 100svh;
+  margin: auto;
+  padding: clamp(10px,1.7vw,22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.game-header {
+  flex: 0 0 auto;
+  margin-bottom: clamp(8px,1.3vh,16px);
+  padding: 10px 20px;
+  border: 3px solid #fff;
+  border-radius: 24px;
+  background: linear-gradient(105deg,#fff,#f2e8ff 60%,#ffe8f0);
+  box-shadow: 0 6px 0 rgba(86,54,145,.13),0 12px 25px rgba(70,50,120,.12);
+}
+.logo {
+  font-size: clamp(27px,3vw,38px);
+  color: var(--vx-purple);
+  -webkit-text-fill-color: var(--vx-purple);
+  text-shadow: 0 2px #fff,0 4px #d9c7ff;
+  letter-spacing: 1px;
+}
+.logo span { color:#ff9c3d; -webkit-text-fill-color:#ff9c3d; }
+.header-info { color:#725d9c; font-weight:700; line-height:1.55; }
+
+.game-card {
+  flex: 1 1 auto;
+  padding: clamp(13px,2vw,25px);
+  border: 4px solid #fff;
+  border-radius: 30px;
+  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(250,245,255,.97));
+  box-shadow: 0 8px 0 rgba(89,54,153,.12),0 16px 32px rgba(62,49,126,.15);
+}
+.session-info { margin-bottom: 12px; gap:8px; }
+.session-badge {
+  border:2px solid white;
+  background:linear-gradient(135deg,#f0e4ff,#dff3ff);
+  color:#542b9a; border-radius:20px; padding:8px 14px;
+  box-shadow:0 3px 0 #ddcff6;
+}
+.progress-info { color:#573494; margin-bottom:6px; }
+.progress-bar { height:15px; border:2px solid white; background:#e8ddff; }
+.progress-fill { background:linear-gradient(90deg,#63d69a,#55c5f2,#9771eb,#ff91b7); }
+
+h2 {
+  color:#54299d; font-weight:1000;
+  font-size:clamp(21px,2.5vw,30px);
+  margin:clamp(8px,1.3vh,15px) 0 5px;
+  text-shadow:0 2px white;
+}
+.instruction-en { color:#796b99; margin-bottom:8px; }
+
+.target-area {
+  width:min(100%,480px);
+  min-height:0;
+  margin:10px auto;
+  padding:10px 16px;
+  border:3px dashed #c5a8f5;
+  border-radius:24px;
+  background:linear-gradient(145deg,#fff8d9,#ffeaf1);
+}
+.target-label {
+  display:inline-block; padding:5px 12px; border-radius:18px;
+  color:#70449e; background:#fff; font-weight:900;
+}
+.target-box {
+  min-width:125px; min-height:90px; margin-top:7px;
+  border:4px solid #fff; border-radius:23px;
+  background:linear-gradient(145deg,#ffe08b,#ffb5ca);
+  box-shadow:0 5px 0 #e9a7ba;
+}
+.target-box .glyph { color:#4e2b94; font-size:clamp(43px,6vw,68px); }
+
+.choices { gap:clamp(9px,1.4vw,16px); margin:12px 0; }
+.choice-tile {
+  min-height:clamp(82px,13vh,126px);
+  border:4px solid #fff; border-radius:24px;
+  box-shadow:0 6px 0 #d6c5f4,0 9px 16px rgba(82,55,139,.10);
+  transition:transform .18s,box-shadow .18s;
+}
+.choice-tile:nth-child(4n+1) { background:linear-gradient(145deg,#fff2b8,#ffdc78); box-shadow:0 6px 0 #e9bd52; }
+.choice-tile:nth-child(4n+2) { background:linear-gradient(145deg,#dff5ff,#9fddff); box-shadow:0 6px 0 #76bfe9; }
+.choice-tile:nth-child(4n+3) { background:linear-gradient(145deg,#f3e5ff,#d2b6ff); box-shadow:0 6px 0 #b493e9; }
+.choice-tile:nth-child(4n+4) { background:linear-gradient(145deg,#dcf9e5,#a7e8ba); box-shadow:0 6px 0 #7bc894; }
+.choice-tile .glyph { color:#47277f; font-size:clamp(38px,5.5vw,60px); }
+.choice-tile:hover:not(:disabled) { transform:translateY(-4px) scale(1.02); }
+.choice-tile.good { background:linear-gradient(145deg,#b9f4c8,#66d78a); border-color:white; box-shadow:0 6px 0 #42a968,0 0 0 4px rgba(66,169,104,.15); }
+.choice-tile.bad { background:linear-gradient(145deg,#ffd7d7,#ff9d9d); border-color:white; box-shadow:0 6px 0 #dc7777; }
+
+
+.feedback {
+  min-height:38px; margin:8px 0; padding:8px 12px;
+  border:2px solid white; border-radius:18px;
+  background:#e8fff0; color:#27844d; font-size:16px;
+}
+.game-actions { gap:9px; margin-top:10px; }
+.action-btn {
+  min-height:42px; padding:10px 16px;
+  border:2px solid white; border-radius:16px;
+  background:linear-gradient(145deg,#fff,#f0e8ff);
+  color:#56328f; box-shadow:0 4px 0 #d3c2f0; font-weight:900;
+}
+.action-btn.primary {
+  background:linear-gradient(145deg,#8a55e8,#5c2db5);
+  color:#fff; border-color:#fff; box-shadow:0 5px 0 #45208f;
+}
+#soundButton { background:linear-gradient(145deg,#fff1a9,#ffd35a); color:#765000; box-shadow:0 4px 0 #e5b744; }
+#hintButton { background:linear-gradient(145deg,#dff5ff,#a9e2ff); color:#245e91; box-shadow:0 4px 0 #75bfe7; }
+#skipButton { background:linear-gradient(145deg,#ffe5ec,#ffb9ce); color:#963e68; box-shadow:0 4px 0 #e98eac; }
+
+.dots-area { gap:14px; margin:10px 0; }
+.dot-panel { padding:8px; border:3px solid white; border-radius:20px; background:linear-gradient(145deg,#fff9df,#f1e6ff); box-shadow:0 5px 0 #d7c5f3; }
+.dot-panel svg { width:min(230px,32vw); background:linear-gradient(145deg,#fff,#e8f5ff); border:3px solid white; border-radius:17px; }
+.report-card { border:4px solid white; border-radius:28px; background:linear-gradient(145deg,#fff,#fff4d8); }
+.report-icon { font-size:clamp(48px,7vw,76px); }
+.report-score { color:#7041c5; font-size:clamp(38px,5vw,54px); }
+.report-table { background:white; border-radius:16px; overflow:hidden; }
+.report-table tr:nth-child(odd) { background:#f5efff; }
+.report-table tr:nth-child(even) { background:#fff8df; }
+
+@media (orientation:landscape) and (min-width:650px) {
+  .game-container { height:100svh; max-height:100svh; overflow:hidden; }
+  .game-card { min-height:0; overflow:auto; scrollbar-width:none; }
+  .game-card::-webkit-scrollbar { display:none; }
+}
+@media (max-width:800px) and (orientation:landscape) {
+  .game-container { padding:7px 12px; }
+  .game-header { padding:6px 13px; margin-bottom:6px; }
+  .logo { font-size:23px; }
+  .header-info { font-size:10px; }
+  .game-card { padding:9px 13px; border-radius:20px; }
+  .session-info { margin-bottom:5px; }
+  h2 { margin:5px 0 2px; font-size:20px; }
+  .instruction-en { margin-bottom:3px; font-size:12px; }
+  .target-area { margin:4px auto; padding:5px 9px; }
+  .target-box { min-height:65px; min-width:90px; }
+  .target-box .glyph { font-size:42px; }
+  .choices { margin:6px 0; gap:7px; }
+  .choice-tile { min-height:66px; border-radius:16px; }
+  .choice-tile .glyph { font-size:36px; }
+  .feedback { min-height:27px; margin:3px 0; padding:4px 8px; font-size:13px; }
+  .game-actions { margin-top:5px; gap:6px; }
+  .action-btn { min-height:34px; padding:6px 11px; font-size:12px; }
+}
+@media (orientation:portrait) {
+  .game-container { padding:12px; }
+  .game-header { margin-bottom:10px; }
+  .game-card { padding:15px; }
+  .choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+
+/* Repaired responsive layout */
+.choices {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+}
+.choice-tile {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+}
+.game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.game-card { min-width: 0; }
+.target-box {
+    display: grid;
+    place-items: center;
+}
+.target-box .glyph { display: inline-block; }
+.masked { opacity: .68; }
+@media (max-width: 900px) {
+    .game-container { max-width: 100%; }
+    .game-card { padding: 16px; }
+    .velix-guide { margin: 10px auto; }
+    .target-area { margin: 8px auto; }
+    .choices { margin: 10px 0; }
+    .choice-tile { min-height: 78px; }
+    .feedback { margin: 7px 0; min-height: 35px; }
+}
+@media (max-width: 650px) {
+    .choices { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (orientation: landscape) and (min-width: 650px) {
+    .game-container {
+        height: 100svh; min-height: 0; max-height: 100svh;
+        overflow: hidden; justify-content: flex-start;
+    }
+    .game-card {
+        overflow-y: auto; min-height: 0;
+        scrollbar-width: none;
+    }
+    .game-card::-webkit-scrollbar { display: none; }
+    .game-header { margin-bottom: 8px; }
+    .small-note { margin-top: 7px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+    .game-container { padding: 5px 10px; }
+    .game-header { padding: 5px 12px; }
+    .game-card { padding: 8px 12px; }
+    .velix-guide { display: none; }
+    h2 { margin: 4px 0; font-size: 20px; }
+    .instruction-en { margin: 0 0 4px; }
+    .target-area { padding: 5px 8px; margin: 5px auto; }
+    .target-box { min-height: 55px; }
+    .choice-tile { min-height: 55px; }
+    .action-btn { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+    .small-note { display: none; }
+}
+/* ==========================================
+   VELIX RESPONSIVE LANDSCAPE LAYOUT
+   Layout-only override: game logic unchanged.
+========================================== */
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+body {
+    overflow: hidden;
+}
+.game-container {
+    width: 100%;
+    max-width: 1440px;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 auto;
+    padding: clamp(8px, 1.4vh, 16px) clamp(10px, 1.6vw, 22px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: clamp(7px, 1vh, 12px);
+    overflow: hidden;
+}
+.game-header {
+    flex: 0 0 auto;
+    min-height: 58px;
+    margin: 0;
+    padding: 8px clamp(14px, 2vw, 24px);
+}
+.game-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(10px, 1.5vh, 17px) clamp(13px, 1.8vw, 24px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(4px, .7vh, 8px);
+}
+.session-info {
+    flex: 0 0 auto;
+    margin: 0;
+    gap: 8px;
+}
+.session-badge {
+    padding: 7px 13px;
+    font-size: clamp(11px, 1.2vw, 14px);
+}
+.progress-info {
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: clamp(12px, 1.4vw, 16px);
+}
+.progress-bar {
+    flex: 0 0 auto;
+    height: 12px;
+    margin: 0;
+}
+.velix-guide {
+    flex: 0 0 auto;
+    width: min(100%, 760px);
+    min-height: 58px;
+    margin: 2px auto;
+    padding: 7px 12px;
+    gap: 10px;
+}
+.guide-mascot {
+    z-index: auto;
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 25px;
+    letter-spacing: 0;
+}
+.guide-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.guide-kicker { font-size: clamp(9px, 1vw, 12px); letter-spacing: .08em; }
+.guide-copy strong { font-size: clamp(12px, 1.3vw, 16px); }
+.guide-subtitle { font-size: clamp(10px, 1vw, 13px); }
+.guide-sparkle { flex: 0 0 auto; font-size: 24px; }
+.game-card h2 {
+    flex: 0 0 auto;
+    margin: 2px 0 0;
+    font-size: clamp(19px, 2.2vw, 27px);
+    line-height: 1.15;
+}
+.instruction-en {
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: clamp(12px, 1.35vw, 16px);
+}
+.target-area {
+    flex: 0 1 auto;
+    width: min(100%, 620px);
+    min-height: 0;
+    margin: 2px auto;
+    padding: 6px 12px;
+    text-align: center;
+}
+.target-label { padding: 4px 10px; font-size: clamp(11px, 1.2vw, 14px); }
+.target-box {
+    min-width: 0;
+    width: 100%;
+    min-height: clamp(52px, 9vh, 82px);
+    margin-top: 5px;
+}
+.target-box .glyph { font-size: clamp(35px, 5vh, 56px); }
+.choices {
+    flex: 1 1 auto;
+    min-height: 72px;
+    width: 100%;
+    margin: 3px 0;
+    gap: clamp(7px, 1vw, 13px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.choice-tile {
+    min-height: 0;
+    height: 100%;
+    padding: 5px;
+}
+.choice-tile .glyph { font-size: clamp(30px, 5vh, 54px); }
+.dots-area {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 2px 0;
+    align-items: center;
+}
+.dot-panel { padding: 5px; }
+.dot-panel svg {
+    width: min(190px, 22vw);
+    min-width: 90px;
+    max-height: 22vh;
+}
+.feedback {
+    flex: 0 0 auto;
+    min-height: 32px;
+    margin: 0;
+    padding: 5px 10px;
+    font-size: clamp(12px, 1.3vw, 16px);
+}
+.game-actions {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin: 2px 0 0;
+}
+.action-btn {
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 9px;
+    font-size: clamp(10px, 1.15vw, 14px);
+    white-space: normal;
+}
+.small-note {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 3px 0 0;
+    font-size: 9px;
+    line-height: 1.25;
+}
+.report-card {
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+.report-card .report-table { margin: 8px auto; }
+.report-card .report-table td { padding: 6px 10px; }
+
+/* Portrait screens are presented as a landscape game canvas. */
+@media (orientation: portrait) {
+    .game-container {
+        position: fixed;
+        top: 0;
+        left: 100vw;
+        width: 100dvh;
+        height: 100vw;
+        min-height: 0;
+        max-width: none;
+        margin: 0;
+        padding: 7px 12px;
+        transform-origin: top left;
+        transform: rotate(90deg);
+    }
+    .game-header { min-height: 48px; padding: 5px 12px; }
+    .logo { font-size: clamp(21px, 3vw, 29px); }
+    .header-info { font-size: clamp(9px, 1.3vw, 12px); line-height: 1.25; }
+    .game-card { padding: 8px 13px; gap: 3px; }
+    .velix-guide { min-height: 45px; padding: 4px 9px; margin: 0 auto; }
+    .guide-mascot { width: 38px; height: 38px; flex-basis: 38px; font-size: 20px; }
+    .game-card h2 { font-size: clamp(17px, 2.2vw, 23px); }
+    .target-area { padding: 4px 9px; }
+    .target-box { min-height: clamp(42px, 8vh, 65px); }
+    .choices { min-height: 58px; }
+    .choice-tile .glyph { font-size: clamp(27px, 4.5vh, 43px); }
+    .action-btn { min-height: 32px; padding: 5px 7px; }
+    .small-note { display: none; }
+}
+/* Short landscape screens: compact spacing without hiding instructions. */
+@media (max-height: 560px) and (orientation: landscape) {
+    .game-container { padding-top: 5px; padding-bottom: 5px; gap: 5px; }
+    .game-header { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+    .game-card { padding-top: 6px; padding-bottom: 6px; gap: 2px; }
+    .velix-guide { min-height: 40px; padding: 3px 8px; }
+    .guide-mascot { width: 34px; height: 34px; flex-basis: 34px; }
+    .target-box { min-height: 42px; }
+    .choices { min-height: 48px; }
+    .choice-tile .glyph { font-size: 30px; }
+    .feedback { min-height: 26px; padding: 3px 8px; }
+    .action-btn { min-height: 30px; padding: 4px 6px; }
+    .small-note { display: none; }
+}
+
+</style>
+</head>
+
+<body>
+<main class="game-container">
+
+    <header class="game-header">
+        <div class="logo">VEL<span>IX.</span></div>
+
+        <div class="header-info">
+            <strong id="studentName">Student</strong><br>
+            Visual Learning Adventure
+        </div>
+    </header>
+
+
+    <!-- GAME SCREEN -->
+
+    <section class="game-card" id="gameScreen">
+
+        <div class="session-info">
+            <span class="session-badge" id="categoryBadge">
+                GAME CATEGORY
+            </span>
+
+            <span class="session-badge" id="levelBadge">
+                LEVEL 1
+            </span>
+        </div>
+
+        <div class="progress-info">
+            <span id="questionProgress">Question 1 / 10</span>
+            <span id="scoreDisplay">⭐ 0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 id="instructionBM">Cari yang sama!</h2>
+
+        <p class="instruction-en" id="instructionEN">
+            Find the same one!
+        </p>
+
+        <div class="target-area" id="targetArea">
+            <span class="target-label">CONTOH / EXAMPLE</span>
+            <br>
+            <div class="target-box" id="targetBox">
+                <span class="glyph" id="targetGlyph">←</span>
+            </div>
+        </div>
+
+        <div class="choices" id="choices"></div>
+
+        <div class="dots-area hidden" id="dotsArea"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <div class="game-actions">
+
+            <button class="action-btn" id="soundButton"
+                    onclick="speakInstruction()">
+                🔊 Arahan / Audio
+            </button>
+
+            <button class="action-btn" id="hintButton"
+                    onclick="giveHint()">
+                💡 Bantuan / Hint
+            </button>
+
+            <button class="action-btn hidden" id="undoButton"
+                    onclick="undoDot()">
+                ↩ Padam garis
+            </button>
+
+            <button class="action-btn hidden" id="checkButton"
+                    onclick="checkDots()">
+                Semak / Check
+            </button>
+
+            <button class="action-btn" id="skipButton"
+                    onclick="skipQuestion()">
+                Langkau / Skip
+            </button>
+
+            <button class="action-btn primary" id="nextButton"
+                    onclick="nextQuestion()" disabled>
+                Seterusnya / Next →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULT SCREEN -->
+
+    <section class="game-card report-card hidden" id="reportScreen">
+
+        <div class="report-icon">🏆</div>
+
+        <h2>Hebat! Sesi Selesai!</h2>
+
+        <p>Great job! You have completed your game session.</p>
+
+        <div class="report-score" id="finalScore">0%</div>
+
+        <p id="resultMessage">Keep practising!</p>
+
+        <table class="report-table">
+
+            <tr>
+                <td>Jawapan betul / Correct</td>
+                <td id="resultCorrect">0/10</td>
+            </tr>
+
+            <tr>
+                <td>Betul percubaan pertama / First try</td>
+                <td id="resultFirst">0</td>
+            </tr>
+
+            <tr>
+                <td>Kesalahan / Errors</td>
+                <td id="resultErrors">0</td>
+            </tr>
+
+            <tr>
+                <td>Bantuan / Hints</td>
+                <td id="resultHints">0</td>
+            </tr>
+
+            <tr>
+                <td>Dilangkau / Skipped</td>
+                <td id="resultSkipped">0</td>
+            </tr>
+
+            <tr>
+                <td>Masa / Duration</td>
+                <td id="resultTime">0 seconds</td>
+            </tr>
+
+        </table>
+
+        <p id="saveMessage">
+            Saving your results...
+        </p>
+
+        <button class="action-btn primary"
+                onclick="returnToMenu()">
+            Kembali ke Menu / Back to Menu
+        </button>
+
+    </section>
+
+    <p class="small-note">
+        VELIX © 2026 · Visual perception learning activity.
+        <br>
+        For learning support, not a standardised diagnostic test.
+    </p>
+
+</main>
+
+
+<script>
+
+/* VELIX AUDIO FEEDBACK — fail MP3 disimpan dalam folder audio */
+function playVelixAudio(fileName) {
+    const audio = new Audio("audio/" + fileName);
+    audio.play().catch(() => {});
+}
+function playVelixAudioSequence(fileNames) {
+    let index = 0;
+    function next() {
+        if (index >= fileNames.length) return;
+        const audio = new Audio("audio/" + fileNames[index++]);
+        audio.addEventListener("ended", next, { once: true });
+        audio.addEventListener("error", next, { once: true });
+        audio.play().catch(next);
+    }
+    next();
+}
+
+/* VELIX GAME PLAY - repaired interaction logic */
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const sessionId = params.get("sessionId");
+const currentUser = JSON.parse(localStorage.getItem("velixUser") || "null");
+let sessions = JSON.parse(localStorage.getItem("velixGameSessions") || "[]");
+let session = sessions.find(item => item.sessionId === sessionId);
+
+if (!currentUser || currentUser.role !== "child" || !session ||
+    session.studentId !== currentUser.playerID ||
+    !["pending", "in-progress"].includes(session.status)) {
+    alert("Game session unavailable. Please check with your therapist.");
+    location.replace("main-menu.html");
+    throw new Error("VELIX session unavailable");
+}
+
+const categoryNames = {
+    "matching": "Find the Same / Cari yang Sama",
+    "odd-one-out": "Odd One Out / Cari yang Berbeza",
+    "form-constancy": "Form Constancy / Pengekalan Bentuk",
+    "spatial-position": "Spatial Position / Kedudukan Ruang",
+    "visual-closure": "Visual Closure / Melengkapkan Bentuk",
+    "figure-ground": "Figure Ground / Rajah dan Latar",
+    "connect-dots": "Connect the Dots / Sambung Titik"
+};
+const instructions = {
+    matching: ["Cari gambar atau bentuk yang sama.", "Find the matching picture or shape."],
+    "odd-one-out": ["Pilih satu gambar yang berbeza.", "Choose the one that is different."],
+    "form-constancy": ["Cari bentuk yang sama walaupun saiz atau rupanya berubah.", "Find the same shape even when its size or appearance changes."],
+    "spatial-position": ["Perhatikan arah dan kedudukan. Pilih jawapan yang sama.", "Look at the direction and position. Choose the matching answer."],
+    "visual-closure": ["Kenal pasti bentuk walaupun sebahagiannya tidak kelihatan.", "Identify the shape even when part of it is hidden."],
+    "figure-ground": ["Cari simbol sasaran di antara bentuk lain.", "Find the target symbol among the other shapes."],
+    "connect-dots": ["Sambungkan titik untuk meniru corak contoh.", "Connect the dots to copy the example pattern."]
+};
+
+const category = session.category;
+const level = Number(session.level);
+const totalQuestions = Number(session.totalQuestions);
+if (!categoryNames[category] || !Number.isInteger(level) || level < 1 || level > 5 ||
+    ![5, 10, 15].includes(totalQuestions)) {
+    alert("Invalid game configuration.");
+    location.replace("main-menu.html");
+    throw new Error("Invalid VELIX game configuration");
+}
+
+$("studentName").textContent = currentUser.name || session.studentName || "Student";
+$("categoryBadge").textContent = categoryNames[category];
+$("levelBadge").textContent = "LEVEL " + level;
+session.status = "in-progress";
+saveSessions();
+
+let questionIndex = 0, score = 0, firstTry = 0, errors = 0, hints = 0, skips = 0;
+let dirty = false, helped = false, completed = false, correctIndex = 0;
+let edges = [], drawn = [], anchor = null, dotGrid = 2;
+const startTime = Date.now();
+
+const symbolPools = [
+    ["🍎","🍌","🍇","🍓","🍉","🍍","🍊","🥝","🍒","🥑"],
+    ["●","■","▲","◆","★","⬟","⬢","▼","○","□"],
+    ["b","d","p","q","m","n","u","w","h","k"],
+    ["←","→","↑","↓","↗","↙","↖","↘"],
+    ["☀️","🌙","⭐","☁️","🌈","⚽","🎈","🦋"]
+];
+
+function saveSessions() {
+    localStorage.setItem("velixGameSessions", JSON.stringify(sessions));
+}
+function shuffle(list) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+function pickPool() {
+    if (category === "spatial-position") return symbolPools[3];
+    if (category === "form-constancy") return symbolPools[2];
+    if (category === "visual-closure") return symbolPools[4];
+    if (category === "figure-ground") return symbolPools[1];
+    return level <= 2 ? symbolPools[0] : symbolPools[1].concat(symbolPools[0].slice(0, 4));
+}
+function resetQuestionUI() {
+    completed = false; dirty = false; helped = false;
+    $("feedback").textContent = "";
+    $("nextButton").disabled = true;
+    $("hintButton").disabled = false;
+    $("skipButton").disabled = false;
+    $("checkButton").disabled = false;
+    $("choices").innerHTML = "";
+    $("dotsArea").classList.add("hidden");
+    $("choices").classList.remove("hidden");
+    $("undoButton").classList.add("hidden");
+    $("checkButton").classList.add("hidden");
+    $("targetArea").classList.remove("hidden");
+    $("targetGlyph").classList.remove("masked");
+    $("targetGlyph").style.removeProperty("--mask");
+    $("targetGlyph").textContent = "";
+    updateProgress(false);
+}
+function makeChoices(pool, answer, mode) {
+    const wrong = shuffle(pool.filter(item => item !== answer)).slice(0, 3);
+    const options = shuffle([answer, ...wrong]);
+    correctIndex = options.indexOf(answer);
+    options.forEach((value, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice-tile";
+        const glyph = document.createElement("span");
+        glyph.className = "glyph";
+        glyph.textContent = value;
+        if (mode === "const") glyph.style.transform = `rotate(${Math.random() * 12 - 6}deg)`;
+        if (mode === "closure") glyph.style.opacity = index === correctIndex ? "0.72" : "1";
+        button.appendChild(glyph);
+        button.addEventListener("click", () => chooseAnswer(index, button));
+        $("choices").appendChild(button);
+    });
+}
+function createQuestion() {
+    resetQuestionUI();
+    const pool = pickPool();
+    const [bm, en] = instructions[category];
+    $("instructionBM").textContent = bm;
+    $("instructionEN").textContent = en;
+    $("questionProgress").textContent = `Soalan ${questionIndex + 1} / ${totalQuestions}`;
+    $("scoreDisplay").textContent = "⭐ " + score;
+
+    if (category === "connect-dots") {
+        $("targetArea").classList.add("hidden");
+        $("choices").classList.add("hidden");
+        $("dotsArea").classList.remove("hidden");
+        $("undoButton").classList.remove("hidden");
+        $("checkButton").classList.remove("hidden");
+        makeDots();
+        return;
+    }
+
+    if (category === "odd-one-out") {
+        const repeated = pool[0];
+        const odd = pool.find(item => item !== repeated) || pool[1];
+        $("targetLabel");
+        $("targetGlyph").textContent = "3 × " + repeated;
+        $("targetLabel");
+        $("targetArea").querySelector(".target-label").textContent = "CARI YANG BERBEZA / FIND THE ODD ONE";
+        const options = shuffle([odd, repeated, repeated, repeated]);
+        correctIndex = options.indexOf(odd);
+        options.forEach((value, index) => {
+            const button = document.createElement("button");
+            button.type = "button"; button.className = "choice-tile";
+            const glyph = document.createElement("span");
+            glyph.className = "glyph"; glyph.textContent = value;
+            button.appendChild(glyph);
+            button.addEventListener("click", () => chooseAnswer(index, button));
+            $("choices").appendChild(button);
+        });
+        return;
+    }
+    const answer = pool[Math.floor(Math.random() * pool.length)];
+    $("targetArea").querySelector(".target-label").textContent =
+        category === "visual-closure" ? "KENAL PASTI BENTUK / IDENTIFY THE SHAPE" : "CONTOH / EXAMPLE";
+    $("targetGlyph").textContent = answer;
+    if (category === "visual-closure") $("targetGlyph").classList.add("masked");
+    if (category === "spatial-position" && level === 1) {
+        $("targetGlyph").style.fontSize = "clamp(55px,8vw,85px)";
+    }
+    makeChoices(pool, answer, category === "form-constancy" ? "const" : "normal");
+}
+function chooseAnswer(index, button) {
+    if (completed) return;
+    if (index === correctIndex) {
+        button.classList.add("good");
+        playVelixAudioSequence(["betul.mp3", "terbaikk.mp3"]);
+        finishQuestion();
+    } else {
+        dirty = true; errors++;
+        button.classList.add("bad"); button.disabled = true;
+        playVelixAudio("salah.mp3");
+        $("feedback").textContent = "Cuba lagi! Lihat dengan teliti. / Try again!";
+    }
+}
+function finishQuestion() {
+    if (completed) return;
+    completed = true; score++;
+    if (!dirty && !helped) firstTry++;
+    $("scoreDisplay").textContent = "⭐ " + score;
+    $("feedback").textContent = "🌟 Bagus! Betul! / Great job! Correct!";
+    $("nextButton").disabled = false;
+    $("hintButton").disabled = true;
+    $("skipButton").disabled = true;
+    $("checkButton").disabled = true;
+    $("choices").querySelectorAll("button").forEach(button => button.disabled = true);
+    updateProgress(true);
+}
+function giveHint() {
+    if (completed || helped) return;
+    helped = true; hints++;
+    if (category === "connect-dots") {
+        $("feedback").textContent = "Bandingkan corak contoh. / Compare with the example.";
+        return;
+    }
+    const buttons = $("choices").children;
+    if (buttons[correctIndex]) {
+        buttons[correctIndex].classList.add("hint");
+        $("feedback").textContent = "Lihat pilihan bertanda. / Look at the highlighted choice.";
+    }
+}
+function nextQuestion() {
+    if (!completed) return;
+    questionIndex++;
+    if (questionIndex < totalQuestions) createQuestion();
+    else showReport();
+}
+function skipQuestion() {
+    if (completed) return;
+    skips++; questionIndex++;
+    if (questionIndex < totalQuestions) createQuestion();
+    else showReport();
+}
+function updateProgress(finished) {
+    $("questionProgress").textContent = `Soalan ${Math.min(questionIndex + 1, totalQuestions)} / ${totalQuestions}`;
+    $("progressFill").style.width = ((questionIndex + (finished ? 1 : 0)) / totalQuestions * 100) + "%";
+}
+/* Connect-the-dots activity */
+function makeDots() {
+    dotGrid = level <= 2 ? 2 : 3;
+    const n = dotGrid * dotGrid;
+    const pattern = [];
+    for (let i = 0; i < n - 1; i++) pattern.push(`${i}-${i + 1}`);
+    if (level >= 3) pattern.push(`0-${dotGrid + 1}`);
+    if (level >= 4) pattern.push(`${dotGrid - 1}-${n - 1}`);
+    edges = pattern; drawn = []; anchor = null;
+    renderDots();
+}
+function dotPosition(index) {
+    const gap = 140 / (dotGrid - 1);
+    return [30 + (index % dotGrid) * gap, 30 + Math.floor(index / dotGrid) * gap];
+}
+function renderDots() {
+    const area = $("dotsArea"); area.innerHTML = "";
+    function panel(list, active) {
+        const wrap = document.createElement("div"); wrap.className = "dot-panel";
+        wrap.textContent = active ? "Corak anda / Your pattern" : "Contoh / Example";
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 200 200");
+        list.forEach(edge => {
+            const [a,b] = edge.split("-").map(Number), [x1,y1] = dotPosition(a), [x2,y2] = dotPosition(b);
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            [["x1",x1],["y1",y1],["x2",x2],["y2",y2]].forEach(([k,v]) => line.setAttribute(k,v));
+            line.setAttribute("stroke","#6845b5"); line.setAttribute("stroke-width","5"); line.setAttribute("stroke-linecap","round");
+            svg.appendChild(line);
+        });
+        for (let i=0;i<dotGrid*dotGrid;i++) {
+            const [x,y] = dotPosition(i);
+            const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+            circle.setAttribute("cx",x); circle.setAttribute("cy",y); circle.setAttribute("r", active && anchor===i ? 9 : 6);
+            circle.setAttribute("fill",active && anchor===i ? "#a14ed2" : "#24213d");
+            if (active) {
+                const hit = document.createElementNS("http://www.w3.org/2000/svg","circle");
+                hit.setAttribute("cx",x); hit.setAttribute("cy",y); hit.setAttribute("r",22); hit.setAttribute("fill","transparent");
+                hit.addEventListener("click",()=>selectDot(i)); svg.appendChild(hit);
+            }
+            svg.appendChild(circle);
+        }
+        wrap.appendChild(svg); return wrap;
+    }
+    area.appendChild(panel(edges,false)); area.appendChild(panel(drawn,true));
+}
+function selectDot(index) {
+    if (completed) return;
+    if (anchor === null) anchor = index;
+    else {
+        if (anchor !== index) {
+            const edge = [anchor,index].sort((a,b)=>a-b).join("-");
+            if (!drawn.includes(edge)) drawn.push(edge);
+        }
+        anchor = null;
+    }
+    renderDots();
+}
+function undoDot() { if (!completed) { drawn.pop(); anchor=null; renderDots(); } }
+function checkDots() {
+    if (completed) return;
+    const ok = edges.length === drawn.length && edges.every(edge=>drawn.includes(edge));
+    if (ok) finishQuestion();
+    else { dirty=true; errors++; $("feedback").textContent="Bandingkan garis dengan contoh. Cuba lagi! / Compare and try again."; }
+}
+
+/* Audio only plays when the student presses the audio button */
+function speakInstruction() {
+    if (!("speechSynthesis" in window)) {
+        $("feedback").textContent = "Audio tidak disokong pada peranti ini.";
+        return;
+    }
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance($("instructionBM").textContent);
+    utterance.lang = "ms-MY";
+    speechSynthesis.speak(utterance);
+}
+function showReport() {
+    playVelixAudio("yeayyy.mp3");
+    $("gameScreen").classList.add("hidden");
+    $("reportScreen").classList.remove("hidden");
+    const duration = Math.round((Date.now()-startTime)/1000);
+    const percentage = Math.round(score/totalQuestions*100);
+    $("finalScore").textContent = percentage + "%";
+    $("resultCorrect").textContent = score + "/" + totalQuestions;
+    $("resultFirst").textContent = firstTry + "/" + totalQuestions;
+    $("resultErrors").textContent = errors;
+    $("resultHints").textContent = hints;
+    $("resultSkipped").textContent = skips;
+    $("resultTime").textContent = duration + " seconds";
+    $("resultMessage").textContent = percentage >= 80 ? "Hebat! Teruskan usaha! / Excellent work!" : "Bagus! Teruskan berlatih! / Keep practising!";
+    saveGameResult(duration, percentage);
+}
+function saveGameResult(duration, percentage) {
+    const records = JSON.parse(localStorage.getItem("velixActivityRecords") || "[]");
+    records.push({
+        studentName: currentUser.name, studentId: currentUser.playerID,
+        activityName: categoryNames[category], date: new Date().toISOString(),
+        level, score: percentage, attempts: totalQuestions+errors,
+        correctAnswers: score, totalQuestions, firstTry, errors, hints, skips, duration
+    });
+    try {
+        localStorage.setItem("velixActivityRecords", JSON.stringify(records));
+        session.status = "completed"; session.completedAt = new Date().toISOString();
+        saveSessions();
+        $("saveMessage").textContent = "✓ Result saved successfully! / Keputusan berjaya disimpan!";
+    } catch (error) {
+        $("saveMessage").textContent = "Unable to save result. Please inform your therapist.";
+        console.error(error);
+    }
+}
+function returnToMenu() {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    location.href = "main-menu.html";
+}
+
+/* Initial screen */
+createQuestion();
+</script>
+
+</body>
+</html>
