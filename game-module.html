@@ -250,6 +250,55 @@
                 font-size: 29px;
             }
         }
+        .preview-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(50,40,100,.06);
+}
+
+.preview-panel h2 {
+    color: #6553A5;
+    margin-bottom: 8px;
+}
+
+.preview-panel p {
+    color: #85829B;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.preview-panel label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.preview-panel select {
+    padding: 12px;
+    border: 1px solid #DDD6F2;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 300px;
+}
+
+#previewBtn {
+    display: block;
+    margin-top: 15px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #7862BD;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#previewBtn:disabled {
+    background: #C9C3D9;
+    cursor: not-allowed;
+}
     </style>
 </head>
 
@@ -388,6 +437,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const studentSelect = document.getElementById("studentSelect");
     const studentNotice = document.getElementById("studentNotice");
     const continueBtn = document.getElementById("continueBtn");
+    const previewBtn = document.getElementById("previewBtn");
+    const previewLevel = document.getElementById("previewLevel");
 
     let selectedCategory = "";
 
@@ -398,15 +449,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
     students.forEach(function(student) {
         const option = document.createElement("option");
-
         option.value = student.id;
-        option.textContent =
-            student.name + " (" + student.id + ")";
-
+        option.textContent = student.name + " (" + student.id + ")";
         studentSelect.appendChild(option);
     });
 
-    // Restore student ID from URL, if available
+    // Restore student ID from URL
     const params = new URLSearchParams(window.location.search);
     const studentID = params.get("studentId");
 
@@ -423,7 +471,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const gameCards = document.querySelectorAll(".game-card");
 
     gameCards.forEach(function(card) {
-
         card.addEventListener("click", function() {
 
             gameCards.forEach(function(item) {
@@ -431,37 +478,51 @@ document.addEventListener("DOMContentLoaded", function() {
             });
 
             card.classList.add("selected");
-
             selectedCategory = card.dataset.category;
 
             checkSelection();
         });
-
     });
 
     studentSelect.addEventListener("change", checkSelection);
+    previewLevel.addEventListener("change", checkSelection);
 
     function checkSelection() {
         continueBtn.disabled =
             !(studentSelect.value && selectedCategory);
+
+        previewBtn.disabled =
+            !(selectedCategory && previewLevel.value);
     }
+
+    // Preview selected game level
+    previewBtn.addEventListener("click", function() {
+
+        if (!selectedCategory || !previewLevel.value) return;
+
+        window.location.href =
+            "game-play.html?preview=1&category=" +
+            encodeURIComponent(selectedCategory) +
+            "&level=" +
+            encodeURIComponent(previewLevel.value) +
+            "&totalQuestions=5";
+    });
 
     // Continue to game configuration
     continueBtn.addEventListener("click", function() {
 
         const selectedStudent = studentSelect.value;
 
-        if (!selectedStudent || !selectedCategory) {
-            return;
-        }
+        if (!selectedStudent || !selectedCategory) return;
 
         window.location.href =
             "game-config.html?studentId=" +
             encodeURIComponent(selectedStudent) +
             "&category=" +
             encodeURIComponent(selectedCategory);
-
     });
+
+    checkSelection();
 
 });
 </script>
