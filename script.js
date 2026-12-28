@@ -445,6 +445,15 @@ function registerNewStudent() {
         return;
     }
 
+    const user = JSON.parse(
+        localStorage.getItem("velixUser") || "null"
+    );
+
+    if (!user || user.role !== "therapist" || !user.email) {
+        alert("Therapist account not found. Please sign in again.");
+        return;
+    }
+
     const students =
         JSON.parse(localStorage.getItem("velixPlayers")) || [];
 
@@ -456,24 +465,25 @@ function registerNewStudent() {
     const playerID = "VEL" +
         String(nextNumber).padStart(3, "0");
 
-    const user = JSON.parse(localStorage.getItem("velixUser"));
-
     const newStudent = {
         id: playerID,
         name: name,
         age: age,
-        therapist: user.name || user.email || "Therapist",
+        therapist: user.name || user.email,
+        therapistEmail: user.email.toLowerCase(),
         photo: selectedStudentPhoto,
         registrationDate: new Date().toISOString()
     };
 
     try {
+
         students.push(newStudent);
 
         localStorage.setItem(
             "velixPlayers",
             JSON.stringify(students)
         );
+
     } catch (error) {
         alert("Unable to save this profile. Please use a smaller image.");
         return;
@@ -488,7 +498,7 @@ function registerNewStudent() {
     document.getElementById("profilePreview").innerHTML =
         "<span>👤</span>";
 
-    closeNewStudentForm();  
+    closeNewStudentForm();
     renderStudentDirectory();
 
     alert(
@@ -500,13 +510,30 @@ function registerNewStudent() {
 
 function renderStudentDirectory() {
 
-    const students =
+    const allStudents =
         JSON.parse(localStorage.getItem("velixPlayers")) || [];
+
+    const user = JSON.parse(
+        localStorage.getItem("velixUser") || "null"
+    );
 
     const directory =
         document.getElementById("studentDirectory");
 
     if (!directory) return;
+
+    if (!user || user.role !== "therapist" || !user.email) {
+        directory.innerHTML =
+            '<p class="empty-students">Please sign in as a therapist.</p>';
+        return;
+    }
+
+    // Only display students registered by this therapist
+    const students = allStudents.filter(function(student) {
+        return student.therapistEmail &&
+            student.therapistEmail.toLowerCase() ===
+            user.email.toLowerCase();
+    });
 
     document.getElementById("studentTotalCount").textContent =
         students.length;
@@ -562,10 +589,10 @@ function renderStudentDirectory() {
         viewButton.textContent = "View Profile";
 
         viewButton.onclick = function() {
-    window.location.href =
-        "student-profile.html?id=" +
-        encodeURIComponent(student.id);
-};
+            window.location.href =
+                "student-profile.html?id=" +
+                encodeURIComponent(student.id);
+        };
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
