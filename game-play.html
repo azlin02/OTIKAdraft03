@@ -1541,9 +1541,21 @@ const level = Number(
 );
 
 const totalQuestions = Number(
-    isPreview ? params.get("totalQuestions") : session.totalQuestions
+    isPreview
+        ? (params.get("totalQuestions") || 5)
+        : session.totalQuestions
 );
-    location.replace("main-menu.html");
+
+// Validate game configuration
+if (
+    !categoryNames[category] ||
+    !Number.isInteger(level) ||
+    level < 1 ||
+    level > 5 ||
+    ![5, 10, 15].includes(totalQuestions)
+) {
+    alert("Invalid VELIX game configuration.");
+    location.replace(isPreview ? "game-module.html" : "main-menu.html");
     throw new Error("Invalid VELIX game configuration");
 }
 
