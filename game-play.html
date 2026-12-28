@@ -1468,14 +1468,14 @@ body {
 
 /* VELIX AUDIO FEEDBACK — fail MP3 disimpan dalam folder audio */
 function playVelixAudio(fileName) {
-    const audio = new Audio("audio/" + fileName);
+    const audio = new Audio(fileName);
     audio.play().catch(() => {});
 }
 function playVelixAudioSequence(fileNames) {
     let index = 0;
     function next() {
         if (index >= fileNames.length) return;
-        const audio = new Audio("audio/" + fileNames[index++]);
+        const audio = new Audio( fileNames[index++]);
         audio.addEventListener("ended", next, { once: true });
         audio.addEventListener("error", next, { once: true });
         audio.play().catch(next);
