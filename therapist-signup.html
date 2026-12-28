@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Therapist Sign Up | VELIX</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .signup-screen {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: #f7f3ff;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(100,75,160,.12);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .signup-logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #8063d9;
+        }
+
+        .signup-logo span {
+            color: #b49ae9;
+        }
+
+        .signup-header h1 {
+            color: #6046a5;
+            margin: 15px 0 8px;
+        }
+
+        .signup-header p {
+            color: #89829b;
+            font-size: 14px;
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .signup-form label {
+            color: #625879;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .signup-form input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ded5f1;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .signup-form input:focus {
+            border-color: #8063d9;
+            box-shadow: 0 0 0 3px rgba(128,99,217,.10);
+        }
+
+        .signup-submit {
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 13px;
+            background: #8063d9;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .signup-submit:hover {
+            background: #6d50c3;
+        }
+
+        .signup-message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .signup-login {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #77718c;
+        }
+
+        .signup-login a {
+            color: #8063d9;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .signup-back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #89829b;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .signup-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="signup-screen">
+
+        <section class="signup-card">
+
+            <header class="signup-header">
+
+                <div class="signup-logo">
+                    VEL<span>IX</span>
+                </div>
+
+                <h1>Create Therapist Account</h1>
+
+                <p>Register your account to access the VELIX therapist dashboard.</p>
+
+            </header>
+
+            <form id="therapistSignupForm" class="signup-form">
+
+                <label for="signupName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="signupEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="signupPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password (minimum 8 characters)"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="signup-submit">
+                    CREATE ACCOUNT →
+                </button>
+
+            </form>
+
+            <p id="signupMessage" class="signup-message"></p>
+
+            <p class="signup-login">
+                Already have an account?
+                <a href="sign-in.html">Sign In</a>
+            </p>
+
+            <a href="sign-in.html" class="signup-back">
+                ← Back to Sign In
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+        const signupForm = document.getElementById("therapistSignupForm");
+
+        signupForm.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const name = document.getElementById("signupName").value.trim();
+            const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+            const password = document.getElementById("signupPassword").value;
+            const confirm = document.getElementById("confirmPassword").value;
+            const message = document.getElementById("signupMessage");
+
+            if (password.length < 8) {
+                message.style.color = "#D65C75";
+                message.textContent = "Password must contain at least 8 characters.";
+                return;
+            }
+
+            if (password !== confirm) {
+                message.style.color = "#D65C75";
+                message.textContent = "Passwords do not match.";
+                return;
+            }
+
+            const therapists = JSON.parse(
+                localStorage.getItem("velixTherapists") || "[]"
+            );
+
+            const existingAccount = therapists.find(function(therapist) {
+                return therapist.email === email;
+            });
+
+            if (
+                email === "therapist@velix.com" ||
+                existingAccount
+            ) {
+                message.style.color = "#D65C75";
+                message.textContent = "This email is already registered.";
+                return;
+            }
+
+            therapists.push({
+                name: name,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            });
+
+            localStorage.setItem(
+                "velixTherapists",
+                JSON.stringify(therapists)
+            );
+
+            alert("Therapist account created successfully!");
+
+            window.location.href = "sign-in.html";
+
+        });
+    </script>
+
+</body>
+</html>
