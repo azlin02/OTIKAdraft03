@@ -132,51 +132,61 @@ const therapistForm =
     document.getElementById("therapistForm");
 
 if (therapistForm) {
-
     therapistForm.addEventListener("submit", function(e) {
-
         e.preventDefault();
 
-        const email =
-            document.getElementById("therapistEmail")
-            .value.trim();
+        const email = document
+            .getElementById("therapistEmail")
+            .value.trim().toLowerCase();
 
-        const password =
-            document.getElementById("therapistPassword")
+        const password = document
+            .getElementById("therapistPassword")
             .value;
 
-        const message =
-            document.getElementById("signinMessage");
+        const message = document.getElementById("signinMessage");
+
+        // Get registered therapist accounts
+        const therapists = JSON.parse(
+            localStorage.getItem("velixTherapists") || "[]"
+        );
+
+        // Check demo account
+        let account = null;
 
         if (
             email === therapistAccount.email &&
             password === therapistAccount.password
         ) {
+            account = {
+                name: "Demo Therapist",
+                email: email
+            };
+        } else {
+            // Check registered account
+            account = therapists.find(function(therapist) {
+                return therapist.email === email &&
+                       therapist.password === password;
+            });
+        }
+
+        if (account) {
 
             localStorage.setItem("velixUser", JSON.stringify({
-    role: "therapist",
-    email: email
-}));
+                role: "therapist",
+                name: account.name,
+                email: account.email
+            }));
 
-window.location.href = "therapist-dashboard.html";
-
-            alert("Therapist Sign In Successful!");
-
-            // Therapist Dashboard akan dibina seterusnya
-            window.location.href =
-                "therapist-dashboard.html";
+            window.location.href = "therapist-dashboard.html";
 
         } else {
 
             message.style.color = "#D65C75";
-
             message.textContent =
                 "Incorrect email or password. Please try again.";
 
         }
-
     });
-
 }
 
 
