@@ -1488,23 +1488,35 @@ function playVelixAudioSequence(fileNames) {
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const isPreview = params.get("preview") === "1";
+
 const sessionId = params.get("sessionId");
-const currentUser = JSON.parse(localStorage.getItem("velixUser") || "null");
-let sessions = JSON.parse(localStorage.getItem("velixGameSessions") || "[]");
+const currentUser = JSON.parse(
+    localStorage.getItem("velixUser") || "null"
+);
+
+let sessions = JSON.parse(
+    localStorage.getItem("velixGameSessions") || "[]"
+);
+
 let session = sessions.find(item => item.sessionId === sessionId);
 
-if (!currentUser || currentUser.role !== "child" || !session ||
-    session.studentId !== currentUser.playerID ||
-    !["pending", "in-progress"].includes(session.status)) {
-    alert("Game session unavailable. Please check with your therapist.");
-    location.replace("main-menu.html");
-    throw new Error("VELIX session unavailable");
+// Normal student session validation
+if (!isPreview) {
+    if (!currentUser || currentUser.role !== "child" || !session ||
+        session.studentId !== currentUser.playerID ||
+        !["pending", "in-progress"].includes(session.status)) {
+
+        alert("Game session unavailable. Please check with your therapist.");
+        location.replace("main-menu.html");
+        throw new Error("VELIX session unavailable");
+    }
 }
 
 const categoryNames = {
     "matching": "Find the Same / Cari yang Sama",
     "odd-one-out": "Odd One Out / Cari yang Berbeza",
-    "form-constancy": "Form Constancy / Pengekalan Bentuk",
+    "form-constancy": "Form Constancy / Kekalkan Bentuk",
     "spatial-position": "Spatial Position / Kedudukan Ruang",
     "visual-closure": "Visual Closure / Melengkapkan Bentuk",
     "figure-ground": "Figure Ground / Rajah dan Latar",
@@ -1520,21 +1532,32 @@ const instructions = {
     "connect-dots": ["Sambungkan titik untuk meniru corak contoh.", "Connect the dots to copy the example pattern."]
 };
 
-const category = session.category;
-const level = Number(session.level);
-const totalQuestions = Number(session.totalQuestions);
-if (!categoryNames[category] || !Number.isInteger(level) || level < 1 || level > 5 ||
-    ![5, 10, 15].includes(totalQuestions)) {
-    alert("Invalid game configuration.");
+const category = isPreview
+    ? params.get("category")
+    : session.category;
+
+const level = Number(
+    isPreview ? params.get("level") : session.level
+);
+
+const totalQuestions = Number(
+    isPreview ? params.get("totalQuestions") : session.totalQuestions
+);
     location.replace("main-menu.html");
     throw new Error("Invalid VELIX game configuration");
 }
 
-$("studentName").textContent = currentUser.name || session.studentName || "Student";
+$("studentName").textContent = isPreview
+    ? "THERAPIST PREVIEW"
+    : (currentUser.name || session.studentName || "Student");
+
 $("categoryBadge").textContent = categoryNames[category];
 $("levelBadge").textContent = "LEVEL " + level;
-session.status = "in-progress";
-saveSessions();
+
+if (!isPreview) {
+    session.status = "in-progress";
+    saveSessions();
+}
 
 let questionIndex = 0, score = 0, firstTry = 0, errors = 0, hints = 0, skips = 0;
 let dirty = false, helped = false, completed = false, correctIndex = 0;
@@ -1800,6 +1823,12 @@ function showReport() {
     saveGameResult(duration, percentage);
 }
 function saveGameResult(duration, percentage) {
+        if (isPreview) {
+        $("saveMessage").textContent =
+            "Preview Mode — Result not saved.";
+
+        return;
+    }
     const records = JSON.parse(localStorage.getItem("velixActivityRecords") || "[]");
     records.push({
         studentName: currentUser.name, studentId: currentUser.playerID,
@@ -1819,9 +1848,13 @@ function saveGameResult(duration, percentage) {
 }
 function returnToMenu() {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
-    location.href = "main-menu.html";
-}
 
+    if (isPreview) {
+        location.href = "game-module.html";
+    } else {
+        location.href = "main-menu.html";
+    }
+}
 /* Initial screen */
 createQuestion();
 </script>
