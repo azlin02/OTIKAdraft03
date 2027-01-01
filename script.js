@@ -286,8 +286,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function displayStudents() {
 
-    const allStudents = getStudents();
-
+    const allStudents = JSON.parse(
+    localStorage.getItem("velixPlayers") || "[]"
+);
     const user = JSON.parse(
         localStorage.getItem("velixUser") || "null"
     );
