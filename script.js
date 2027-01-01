@@ -283,17 +283,30 @@ document.addEventListener("DOMContentLoaded", function () {
     displayStudents();
 });
 
-function getStudents() {
-    return JSON.parse(localStorage.getItem("velixPlayers")) || [];
-}
-
 
 function displayStudents() {
 
-    const students = getStudents();
+    const allStudents = getStudents();
+
+    const user = JSON.parse(
+        localStorage.getItem("velixUser") || "null"
+    );
+
     const list = document.getElementById("studentList");
 
     if (!list) return;
+
+    if (!user || user.role !== "therapist" || !user.email) {
+        list.innerHTML = "<p>Please sign in as a therapist.</p>";
+        return;
+    }
+
+    // Only show students belonging to the logged-in therapist
+    const students = allStudents.filter(function(student) {
+        return student.therapistEmail &&
+            student.therapistEmail.toLowerCase() ===
+            user.email.toLowerCase();
+    });
 
     document.getElementById("totalStudents").textContent =
         students.length;
@@ -326,11 +339,9 @@ function displayStudents() {
         button.textContent = "View Records";
 
         button.addEventListener("click", function() {
-
             window.location.href =
                 "activity-record.html?studentId=" +
                 encodeURIComponent(student.id);
-
         });
 
         card.append(details, button);
