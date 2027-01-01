@@ -443,16 +443,30 @@ document.addEventListener("DOMContentLoaded", function() {
     let selectedCategory = "";
 
     // Load registered students
-    const students = JSON.parse(
-        localStorage.getItem("velixPlayers") || "[]"
-    );
+   const user = JSON.parse(
+    localStorage.getItem("velixUser") || "null"
+);
 
-    students.forEach(function(student) {
-        const option = document.createElement("option");
-        option.value = student.id;
-        option.textContent = student.name + " (" + student.id + ")";
-        studentSelect.appendChild(option);
-    });
+const allStudents = JSON.parse(
+    localStorage.getItem("velixPlayers") || "[]"
+);
+
+// Only show students registered by the logged-in therapist
+const students = allStudents.filter(function(student) {
+    return user &&
+        user.role === "therapist" &&
+        user.email &&
+        student.therapistEmail &&
+        student.therapistEmail.toLowerCase() ===
+        user.email.toLowerCase();
+});
+
+students.forEach(function(student) {
+    const option = document.createElement("option");
+    option.value = student.id;
+    option.textContent = student.name + " (" + student.id + ")";
+    studentSelect.appendChild(option);
+});
 
     // Restore student ID from URL
     const params = new URLSearchParams(window.location.search);
